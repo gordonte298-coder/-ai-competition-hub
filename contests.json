@@ -1,36 +1,10 @@
 [
   {
-    "name": "건강보험심사평가원 광고 온에어 기념 이벤트",
-    "host": "건강보험심사평가원/",
-    "type": "영상/숏폼",
-    "category": "광고/마케팅, 영상/UCC/사진, 웹/모바일/IT, 예체능/미술/음악, 기타",
-    "status": "마감 임박",
-    "startDate": "2026-10-19",
-    "deadline": "2026-11-15",
-    "region": "국내",
-    "language": "한국어",
-    "reward": "다양한 혜택",
-    "format": "공식 요강 확인",
-    "target": "공식 요강 확인",
-    "tags": [
-      "#위비티",
-      "#자동수집",
-      "#AI광고",
-      "#AI이미지",
-      "#영상"
-    ],
-    "note": "위비티에서 자동 수집한 공모전입니다. 접수기간, 제출 형식, 참가 조건은 공식 페이지에서 다시 확인하세요.",
-    "link": "https://vo.la/O5a6KCv",
-    "source": "위비티",
-    "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112063",
-    "archived": false
-  },
-  {
     "name": "농민신문 제31회 신춘문예 작품 공모",
     "host": "농민신문/",
     "type": "스토리/동화",
     "category": "광고/마케팅, 논문/리포트, 문학/글/시나리오, 예체능/미술/음악, 기타",
-    "status": "모집중",
+    "status": "마감 임박",
     "startDate": "2026-11-04",
     "deadline": "2026-11-27",
     "region": "국내",
@@ -1860,6 +1834,32 @@
     "link": "https://docs.google.com/forms/d/e/1FAIpQLSffpfSgOU1UQHK-kpsjUXhgGewCGGhDIbnirpGBC07JMQg0xQ/viewform",
     "source": "위비티",
     "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=111750",
+    "archived": true
+  },
+  {
+    "name": "건강보험심사평가원 광고 온에어 기념 이벤트",
+    "host": "건강보험심사평가원/",
+    "type": "영상/숏폼",
+    "category": "광고/마케팅, 영상/UCC/사진, 웹/모바일/IT, 예체능/미술/음악, 기타",
+    "status": "마감",
+    "startDate": "2026-10-19",
+    "deadline": "2026-11-15",
+    "region": "국내",
+    "language": "한국어",
+    "reward": "다양한 혜택",
+    "format": "공식 요강 확인",
+    "target": "공식 요강 확인",
+    "tags": [
+      "#위비티",
+      "#자동수집",
+      "#AI광고",
+      "#AI이미지",
+      "#영상"
+    ],
+    "note": "위비티에서 자동 수집한 공모전입니다. 접수기간, 제출 형식, 참가 조건은 공식 페이지에서 다시 확인하세요.",
+    "link": "https://vo.la/O5a6KCv",
+    "source": "위비티",
+    "sourceUrl": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=10&gbn=view&gp=1&ix=112063",
     "archived": true
   }
 ]
