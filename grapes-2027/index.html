@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>2027 새해 포도 12알 🍇</title>
-<meta name="theme-color" content="#1a0b2e">
-<meta name="description" content="입을 벌리면 포도가 쏙! 얼굴 인식으로 포도 12알을 먹는 2027 새해 웹게임">
-<meta property="og:title" content="2027 새해 포도 12알 🍇">
-<meta property="og:description" content="입을 벌리면 포도가 쏙! 얼굴 인식으로 포도 12알 먹기">
+<title>2027 새해 청포도 12알</title>
+<meta name="theme-color" content="#05191c">
+<meta name="description" content="입을 벌리면 청포도가 쏙! 얼굴 인식으로 청포도 12알을 먹는 2027 새해 웹게임">
+<meta property="og:title" content="2027 새해 청포도 12알">
+<meta property="og:description" content="입을 벌리면 청포도가 쏙! 얼굴 인식으로 청포도 12알 먹기">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍇</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 24 L50 8' stroke='%237c4a1e' stroke-width='5' stroke-linecap='round'/><circle cx='32' cy='40' r='15' fill='%23c8f560' stroke='%235cb02e' stroke-width='3'/><circle cx='68' cy='40' r='15' fill='%23a9e04a' stroke='%235cb02e' stroke-width='3'/><circle cx='50' cy='44' r='15' fill='%23e6fa9e' stroke='%235cb02e' stroke-width='3'/><circle cx='38' cy='64' r='15' fill='%23a9e04a' stroke='%235cb02e' stroke-width='3'/><circle cx='62' cy='64' r='15' fill='%238ee05a' stroke='%235cb02e' stroke-width='3'/><circle cx='50' cy='84' r='14' fill='%237ac943' stroke='%235cb02e' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,16 +19,17 @@
   :root {
     --gold: #ffd76a;
     --gold2: #ffb347;
-    --purple: #a855f7;
-    --pink: #f472b6;
-    --ink: #1a0b2e;
+    --lime: #c8f560;
+    --green: #4ade80;
+    --leaf: #86efac;
+    --ink: #05191c;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
   body {
     font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
     color: #fff;
-    background: #1a0b2e;
+    background: #05191c;
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: manipulation;
@@ -61,7 +62,7 @@
     top: calc(env(safe-area-inset-top) + 12px); right: 12px;
     width: 44px; height: 44px; border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, .24);
-    background: rgba(20, 8, 42, .58);
+    background: rgba(5, 24, 24, .62);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     color: #fff; font-size: 19px; line-height: 1;
     display: flex; align-items: center; justify-content: center;
@@ -75,9 +76,9 @@
     align-items: center; justify-content: center;
     padding: calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 26px);
     background:
-      radial-gradient(120% 80% at 50% -10%, rgba(126, 58, 242, .48) 0%, transparent 60%),
+      radial-gradient(120% 80% at 50% -10%, rgba(34, 197, 94, .34) 0%, transparent 60%),
       radial-gradient(90% 60% at 100% 100%, rgba(37, 99, 235, .30) 0%, transparent 60%),
-      linear-gradient(180deg, #1a0b2e 0%, #2a1052 48%, #14163b 100%);
+      linear-gradient(180deg, #05191c 0%, #0a2b2a 48%, #0c1533 100%);
   }
   .start-wrap {
     position: relative; z-index: 1;
@@ -100,17 +101,24 @@
   .grape {
     position: absolute;
     border-radius: 50%;
-    background: radial-gradient(circle at 32% 27%, #fbe7ff 0%, #dcb4ff 14%, #a95bf0 42%, #6d28d9 72%, #3d1677 100%);
-    box-shadow: inset -2px -3px 6px rgba(30, 8, 70, .55), inset 2px 2px 5px rgba(255, 255, 255, .32), 0 4px 10px rgba(0, 0, 0, .38);
+    background: radial-gradient(circle at 32% 27%, #fbffe6 0%, #e8fa9e 15%, #b4e848 42%, #6dbb30 72%, #2c7227 100%);
+    box-shadow: inset -2px -3px 6px rgba(10, 55, 25, .5), inset 2px 2px 5px rgba(255, 255, 255, .5), 0 4px 10px rgba(0, 0, 0, .38);
     transform: translateX(-50%);
     transition: opacity .25s ease, transform .25s ease, filter .25s ease;
   }
   .grape::after {
     content: ""; position: absolute; left: 20%; top: 15%;
     width: 28%; height: 18%; border-radius: 50%;
-    background: rgba(255, 255, 255, .78);
+    background: rgba(255, 255, 255, .85);
     filter: blur(1px);
     transform: rotate(-25deg);
+  }
+  .grape::before {
+    content: ""; position: absolute; right: 16%; bottom: 13%;
+    width: 24%; height: 15%; border-radius: 50%;
+    background: rgba(222, 255, 160, .42);
+    filter: blur(1.5px);
+    transform: rotate(-20deg);
   }
   .grape.eaten {
     opacity: .15;
@@ -118,7 +126,7 @@
     filter: grayscale(.8);
   }
   .grape.big {
-    box-shadow: inset -4px -6px 10px rgba(30, 8, 70, .55), inset 4px 4px 8px rgba(255, 255, 255, .35), 0 8px 16px rgba(0, 0, 0, .42);
+    box-shadow: inset -4px -6px 10px rgba(10, 55, 25, .5), inset 4px 4px 8px rgba(255, 255, 255, .55), 0 8px 16px rgba(0, 0, 0, .42);
     animation: bob 3.4s ease-in-out infinite;
     animation-delay: calc(var(--i) * -0.23s);
   }
@@ -141,7 +149,12 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 3px 10px rgba(245, 158, 11, .35));
   }
-  .tagline { margin: 0; color: #ecdcff; opacity: .93; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  h1.title .lime {
+    background: linear-gradient(180deg, #fbffe6 0%, #d9f99d 46%, #4ade80 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(74, 222, 128, .4));
+  }
+  .tagline { margin: 0; color: #e3f6d8; opacity: .93; font-size: 15px; font-weight: 600; line-height: 1.4; }
 
   .mode-select { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
   .mode-btn {
@@ -157,20 +170,20 @@
   .mode-btn .ms { font-size: 12px; opacity: .72; font-weight: 600; }
   .mode-btn.selected {
     border-color: #ffd76a;
-    background: linear-gradient(180deg, rgba(255, 215, 106, .22), rgba(168, 85, 247, .24));
-    box-shadow: 0 0 0 3px rgba(255, 215, 106, .14), 0 8px 20px rgba(124, 58, 237, .32);
+    background: linear-gradient(180deg, rgba(255, 215, 106, .20), rgba(74, 222, 128, .26));
+    box-shadow: 0 0 0 3px rgba(255, 215, 106, .14), 0 8px 20px rgba(34, 197, 94, .3);
   }
 
   .wish-input {
     width: 100%; border-radius: 16px;
     border: 1.5px solid rgba(255, 255, 255, .18);
-    background: rgba(10, 4, 24, .48);
+    background: rgba(4, 18, 18, .5);
     color: #fff; padding: 14px 16px;
     font-size: 15px; font-family: inherit; font-weight: 600;
     text-align: center; outline: none;
     -webkit-user-select: text; user-select: text;
   }
-  .wish-input::placeholder { color: rgba(233, 217, 255, .5); font-weight: 500; }
+  .wish-input::placeholder { color: rgba(214, 245, 210, .5); font-weight: 500; }
   .wish-input:focus { border-color: #ffd76a; }
 
   .btn {
@@ -192,15 +205,15 @@
     width: 100%; padding: 14px 20px;
   }
   .btn.tiny { padding: 9px 20px; font-size: 13px; background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .2); }
-  .privacy-note { font-size: 12px; line-height: 1.55; color: rgba(233, 217, 255, .62); margin: 2px 0 0; }
+  .privacy-note { font-size: 12px; line-height: 1.55; color: rgba(214, 245, 210, .62); margin: 2px 0 0; }
 
   /* ---------- 게임 화면 ---------- */
-  #screenGame { background: #12082a; }
+  #screenGame { background: #041518; }
   .stage-bg {
     position: absolute; inset: 0;
     background:
-      radial-gradient(120% 80% at 50% 0%, rgba(126, 58, 242, .42), transparent 60%),
-      linear-gradient(180deg, #1a0b2e, #2a1052 48%, #14163b);
+      radial-gradient(120% 80% at 50% 0%, rgba(34, 197, 94, .34), transparent 60%),
+      linear-gradient(180deg, #05191c, #0a2b2a 48%, #0c1533);
   }
   .stage-bg .stars { position: absolute; }
   #video {
@@ -210,7 +223,7 @@
   }
   .vignette {
     position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(10, 4, 24, .58) 0%, transparent 22%, transparent 60%, rgba(10, 4, 24, .74) 100%);
+    background: linear-gradient(180deg, rgba(3, 14, 14, .58) 0%, transparent 22%, transparent 60%, rgba(3, 14, 14, .74) 100%);
   }
   .touch-layer { position: absolute; inset: 0; z-index: 15; display: none; }
   .touch-layer.on { display: block; }
@@ -222,7 +235,7 @@
     pointer-events: none;
   }
   .pill {
-    background: rgba(20, 8, 42, .62);
+    background: rgba(5, 24, 24, .62);
     border: 1px solid rgba(255, 215, 130, .28);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-radius: 999px; padding: 8px 14px;
@@ -252,7 +265,7 @@
   .gauge-row { display: flex; align-items: center; gap: 10px; }
   .gauge-wrap {
     flex: 1;
-    background: rgba(20, 8, 42, .62);
+    background: rgba(5, 24, 24, .62);
     border: 1px solid rgba(255, 255, 255, .18);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-radius: 18px; padding: 10px 14px 12px;
@@ -262,7 +275,7 @@
   .gauge-fill {
     position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #7dd3fc, #a855f7 55%, #ffd76a 100%);
+    background: linear-gradient(90deg, #34d399, #a3e635 55%, #ffd76a 100%);
     transform-origin: left center; transform: scaleX(0);
     transition: transform .06s linear;
   }
@@ -277,7 +290,7 @@
     width: 46px; height: 46px; flex: none;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, .2);
-    background: rgba(20, 8, 42, .62);
+    background: rgba(5, 24, 24, .62);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     color: #fff; font-size: 20px;
     display: flex; align-items: center; justify-content: center;
@@ -298,7 +311,7 @@
     position: absolute; z-index: 45;
     right: 14px; bottom: calc(env(safe-area-inset-bottom) + 86px);
     width: min(300px, calc(100vw - 28px));
-    background: rgba(26, 10, 52, .92);
+    background: rgba(7, 30, 30, .92);
     border: 1px solid rgba(255, 215, 130, .3);
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     border-radius: 22px; padding: 16px;
@@ -317,10 +330,10 @@
     position: absolute; inset: 0; z-index: 30;
     display: flex; align-items: center; justify-content: center;
     padding: 22px;
-    background: rgba(10, 4, 24, .34);
+    background: rgba(3, 14, 14, .36);
   }
   .overlay-card {
-    background: rgba(26, 10, 52, .82);
+    background: rgba(7, 30, 30, .84);
     border: 1px solid rgba(255, 215, 130, .28);
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     border-radius: 28px; padding: 26px 22px;
@@ -330,7 +343,7 @@
     box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
   }
   .overlay-title { font-weight: 800; font-size: 18px; line-height: 1.45; }
-  .overlay-sub { font-size: 14px; line-height: 1.5; color: #e9d9ff; opacity: .9; font-weight: 600; }
+  .overlay-sub { font-size: 14px; line-height: 1.5; color: #e2f6e0; opacity: .9; font-weight: 600; }
   .overlay-sub.small { font-size: 12px; opacity: .65; }
   .spinner {
     width: 44px; height: 44px; border-radius: 50%;
@@ -375,8 +388,8 @@
     align-items: flex-start; justify-content: center;
     padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 22px);
     background:
-      radial-gradient(120% 80% at 50% -10%, rgba(126, 58, 242, .42) 0%, transparent 60%),
-      linear-gradient(180deg, rgba(26, 11, 46, .93) 0%, rgba(42, 16, 82, .94) 50%, rgba(20, 22, 59, .96) 100%);
+      radial-gradient(120% 80% at 50% -10%, rgba(34, 197, 94, .34) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(5, 25, 28, .94) 0%, rgba(10, 43, 42, .95) 50%, rgba(12, 21, 51, .96) 100%);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   }
   .result-card {
@@ -393,7 +406,7 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 4px 14px rgba(245, 158, 11, .4));
   }
-  .result-sub { margin: 0; font-size: 15px; line-height: 1.6; color: #f3e8ff; font-weight: 600; }
+  .result-sub { margin: 0; font-size: 15px; line-height: 1.6; color: #e9fbe3; font-weight: 600; }
   .result-sub b { color: #ffd76a; font-size: 19px; }
   .result-wish {
     margin: 2px 0 0; font-size: 15px; font-weight: 700; color: #ffe9a8;
@@ -407,12 +420,12 @@
     border-radius: 18px; overflow: hidden;
     border: 2px solid rgba(255, 215, 130, .55);
     box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
-    background: #1a0b2e;
+    background: #05191c;
     margin-top: 4px;
   }
   .cert-wrap img { display: block; width: 100%; height: auto; }
   .result-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
-  .result-note { margin: 0; font-size: 12px; color: rgba(233, 217, 255, .72); line-height: 1.5; min-height: 16px; }
+  .result-note { margin: 0; font-size: 12px; color: rgba(214, 245, 210, .72); line-height: 1.5; min-height: 16px; }
 </style>
 </head>
 <body>
@@ -437,8 +450,8 @@
       <div class="bunch bunch-big" id="heroBunch" aria-hidden="true"></div>
     </div>
 
-    <h1 class="title">2027 새해<br><span class="gold">포도 12알</span> 🍇</h1>
-    <p class="tagline">입을 벌리면 포도가 쏙! 얼굴 인식으로 12알 먹기</p>
+    <h1 class="title">2027 새해<br><span class="lime">청포도</span> <span class="gold">12알</span></h1>
+    <p class="tagline">입을 벌리면 청포도가 쏙! 얼굴 인식으로 12알 먹기</p>
 
     <div class="mode-select" role="radiogroup" aria-label="게임 모드">
       <button type="button" class="mode-btn selected" data-mode="challenge" role="radio" aria-checked="true">
@@ -446,7 +459,7 @@
         <span class="ms">12초 안에 12알!</span>
       </button>
       <button type="button" class="mode-btn" data-mode="casual" role="radio" aria-checked="false">
-        <span class="mt">🍇 여유롭게 먹기</span>
+        <span class="mt">🍃 여유롭게 먹기</span>
         <span class="ms">시간 기록 측정</span>
       </button>
     </div>
@@ -482,7 +495,7 @@
       </div>
       <button id="btnSettings" type="button" class="icon-btn" aria-label="민감도 설정">⚙️</button>
     </div>
-    <button id="touchEatBtn" type="button" class="touch-eat hidden">🍇 탭해서 먹기</button>
+    <button id="touchEatBtn" type="button" class="touch-eat hidden">🍃 탭해서 먹기</button>
   </div>
 
   <div id="settingsPanel" class="settings-panel hidden">
@@ -532,7 +545,7 @@
     <h2 id="resultTitle" class="result-title">12 / 12 완주!</h2>
     <p id="resultSub" class="result-sub"></p>
     <p id="resultWish" class="result-wish hidden"></p>
-    <div id="certWrap" class="cert-wrap hidden"><img id="certImg" alt="2027 새해 포도 12알 인증 사진"></div>
+    <div id="certWrap" class="cert-wrap hidden"><img id="certImg" alt="2027 새해 청포도 12알 인증 사진"></div>
     <div class="result-actions">
       <button id="btnSaveCert" type="button" class="btn primary">📸 인증 사진 저장</button>
       <button id="btnRetry" type="button" class="btn ghost">🔁 다시 하기</button>
@@ -542,11 +555,11 @@
   </div>
 </section>
 
-<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:99;background:#1a0b2e">이 게임은 JavaScript가 필요해요 🙏</p></noscript>
+<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:99;background:#05191c">이 게임은 JavaScript가 필요해요 🙏</p></noscript>
 
 <script type="module">
 /* =========================================================
-   2027 새해 포도 12알 — 얼굴 인식 웹게임
+   2027 새해 청포도 12알 — 얼굴 인식 웹게임
    ========================================================= */
 const $ = (id) => document.getElementById(id);
 
@@ -804,7 +817,7 @@ const confetti = [];
 let confettiUntil = 0;
 let confettiAcc = 0;
 
-const PARTICLE_COLORS = ['#a855f7', '#c084fc', '#ffd76a', '#f472b6', '#ffffff', '#7dd3fc'];
+const PARTICLE_COLORS = ['#c8f560', '#8ee05a', '#ffd76a', '#eaffb0', '#ffffff', '#34d399'];
 
 function spawnBurst(x, y, power = 1) {
   const n = Math.round(18 * power);
@@ -819,11 +832,11 @@ function spawnBurst(x, y, power = 1) {
       color: PARTICLE_COLORS[i % PARTICLE_COLORS.length],
     });
   }
-  parts.push({ kind: 'ring', x, y, life: 0, max: 0.42, color: '#ffd76a' });
-  parts.push({ kind: 'text', x, y: y - 12, vx: 0, vy: -110, g: 0, life: 0, max: 0.9, text: '+1', color: '#ffe08a' });
+  parts.push({ kind: 'ring', x, y, life: 0, max: 0.42, color: '#d9ff7a' });
+  parts.push({ kind: 'text', x, y: y - 12, vx: 0, vy: -110, g: 0, life: 0, max: 0.9, text: '+1', color: '#eaffb0' });
 }
 function spawnConfetti() {
-  const colors = ['#a855f7', '#c084fc', '#ffd76a', '#f472b6', '#7dd3fc', '#ffffff', '#fb923c'];
+  const colors = ['#a3e635', '#4ade80', '#ffd76a', '#d9f99d', '#34d399', '#ffffff', '#fde047'];
   confetti.push({
     x: Math.random() * VW, y: -20 - Math.random() * 50,
     vx: (Math.random() * 2 - 1) * 70, vy: 140 + Math.random() * 220,
@@ -879,18 +892,22 @@ function updateFx(now, dt) {
 
 function drawGrapeCircle(g, x, y, r) {
   const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
-  gr.addColorStop(0, '#fbe7ff');
-  gr.addColorStop(0.16, '#dcb4ff');
-  gr.addColorStop(0.45, '#a95bf0');
-  gr.addColorStop(0.75, '#6d28d9');
-  gr.addColorStop(1, '#3d1677');
+  gr.addColorStop(0, '#fbffe6');
+  gr.addColorStop(0.16, '#e8fa9e');
+  gr.addColorStop(0.45, '#b4e848');
+  gr.addColorStop(0.75, '#6dbb30');
+  gr.addColorStop(1, '#2c7227');
   g.beginPath();
   g.arc(x, y, r, 0, Math.PI * 2);
   g.fillStyle = gr;
   g.fill();
   g.beginPath();
   g.ellipse(x - r * 0.3, y - r * 0.42, r * 0.3, r * 0.17, -0.4, 0, Math.PI * 2);
-  g.fillStyle = 'rgba(255,255,255,.72)';
+  g.fillStyle = 'rgba(255,255,255,.82)';
+  g.fill();
+  g.beginPath();
+  g.ellipse(x + r * 0.28, y + r * 0.36, r * 0.22, r * 0.11, -0.5, 0, Math.PI * 2);
+  g.fillStyle = 'rgba(225,255,170,.36)';
   g.fill();
 }
 
@@ -904,15 +921,15 @@ function drawFx(now) {
     const hot = sc >= S.thr;
     ctx.beginPath();
     ctx.arc(S.mouth.x, S.mouth.y, r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(168, 85, 247, ${(0.10 + sc * 0.26).toFixed(3)})`;
+    ctx.fillStyle = `rgba(163, 230, 53, ${(0.10 + sc * 0.26).toFixed(3)})`;
     ctx.fill();
     ctx.lineWidth = hot ? 5 : 3.5;
-    ctx.strokeStyle = hot ? 'rgba(255, 215, 120, .95)' : 'rgba(255, 255, 255, .62)';
+    ctx.strokeStyle = hot ? 'rgba(255, 215, 120, .95)' : 'rgba(234, 255, 176, .72)';
     ctx.stroke();
     // 작은 입술 점
     ctx.beginPath();
     ctx.arc(S.mouth.x, S.mouth.y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = hot ? '#ffe08a' : 'rgba(255,255,255,.8)';
+    ctx.fillStyle = hot ? '#ffe08a' : 'rgba(244,255,220,.92)';
     ctx.fill();
   }
 
@@ -953,7 +970,7 @@ function drawFx(now) {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineWidth = 5;
-      ctx.strokeStyle = 'rgba(60, 20, 0, .65)';
+      ctx.strokeStyle = 'rgba(12, 45, 12, .7)';
       ctx.strokeText(p.text, p.x, p.y);
       ctx.fillStyle = p.color;
       ctx.fillText(p.text, p.x, p.y);
@@ -994,7 +1011,7 @@ function selectMode(m) {
     b.classList.toggle('selected', on);
     b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
-  modeLabel.textContent = m === 'challenge' ? '⏱ 12초' : '🍇 여유';
+  modeLabel.textContent = m === 'challenge' ? '⏱ 12초' : '🍃 여유';
   timerEl.textContent = m === 'challenge' ? CHALLENGE_SECONDS.toFixed(1) : '0.0';
 }
 document.querySelectorAll('.mode-btn').forEach((b) => {
@@ -1325,9 +1342,9 @@ function startPlay() {
   S.locked = false;
   S.finishAt = 0;
   if (S.cameraMode) {
-    hintEl.textContent = '입을 크게 벌려 포도를 먹어보세요!';
+    hintEl.textContent = '입을 크게 벌려 청포도를 먹어보세요!';
   } else {
-    hintEl.textContent = '탭해서 포도를 먹어요!';
+    hintEl.textContent = '탭해서 청포도를 먹어요!';
   }
   hintEl.classList.remove('warn');
 }
@@ -1436,18 +1453,22 @@ function drawBunchCanvas(g, cx, cy, scale) {
     const x = cx + o.x * unit;
     const y = cy + (o.r - 1.5) * rowH;
     const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
-    gr.addColorStop(0, '#fbe7ff');
-    gr.addColorStop(0.16, '#dcb4ff');
-    gr.addColorStop(0.45, '#a95bf0');
-    gr.addColorStop(0.75, '#6d28d9');
-    gr.addColorStop(1, '#3d1677');
+    gr.addColorStop(0, '#fbffe6');
+    gr.addColorStop(0.16, '#e8fa9e');
+    gr.addColorStop(0.45, '#b4e848');
+    gr.addColorStop(0.75, '#6dbb30');
+    gr.addColorStop(1, '#2c7227');
     g.beginPath();
     g.arc(x, y, r, 0, Math.PI * 2);
     g.fillStyle = gr;
     g.fill();
     g.beginPath();
     g.ellipse(x - r * 0.28, y - r * 0.38, r * 0.3, r * 0.18, -0.4, 0, Math.PI * 2);
-    g.fillStyle = 'rgba(255,255,255,.65)';
+    g.fillStyle = 'rgba(255,255,255,.78)';
+    g.fill();
+    g.beginPath();
+    g.ellipse(x + r * 0.28, y + r * 0.36, r * 0.22, r * 0.11, -0.5, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(225,255,170,.34)';
     g.fill();
   });
   g.strokeStyle = '#8a5a26';
@@ -1486,16 +1507,16 @@ async function renderCertificate() {
 
   // 배경
   const bg = g.createLinearGradient(0, 0, 0, CH);
-  bg.addColorStop(0, '#1a0b2e');
-  bg.addColorStop(0.5, '#2a1052');
-  bg.addColorStop(1, '#14163b');
+  bg.addColorStop(0, '#05191c');
+  bg.addColorStop(0.5, '#0a2b2a');
+  bg.addColorStop(1, '#0c1533');
   g.fillStyle = bg;
   g.fillRect(0, 0, CW, CH);
 
   // 별
   for (let i = 0; i < 160; i++) {
     g.globalAlpha = 0.2 + Math.random() * 0.6;
-    g.fillStyle = '#ffe9a8';
+    g.fillStyle = '#eaffc0';
     g.beginPath();
     g.arc(Math.random() * CW, Math.random() * CH, 0.6 + Math.random() * 2.6, 0, Math.PI * 2);
     g.fill();
@@ -1517,10 +1538,10 @@ async function renderCertificate() {
     g.drawImage(video, dx, dy, dw, dh);
     g.restore();
     const ov = g.createLinearGradient(0, 0, 0, CH);
-    ov.addColorStop(0, 'rgba(20,8,40,.64)');
-    ov.addColorStop(0.3, 'rgba(20,8,40,.10)');
-    ov.addColorStop(0.56, 'rgba(20,8,40,.68)');
-    ov.addColorStop(1, 'rgba(16,5,34,.97)');
+    ov.addColorStop(0, 'rgba(4,22,20,.64)');
+    ov.addColorStop(0.3, 'rgba(4,22,20,.10)');
+    ov.addColorStop(0.56, 'rgba(4,22,20,.68)');
+    ov.addColorStop(1, 'rgba(3,16,22,.97)');
     g.fillStyle = ov;
     g.fillRect(0, 0, CW, CH);
   } else {
@@ -1553,7 +1574,7 @@ async function renderCertificate() {
   g.textBaseline = 'alphabetic';
   g.fillStyle = '#ffd76a';
   g.font = `800 38px ${sans}`;
-  g.fillText('2027 NEW YEAR · GRAPE 12', CW / 2, 132);
+  g.fillText('2027 NEW YEAR · GREEN GRAPE 12', CW / 2, 132);
 
   // 제목
   g.font = `400 82px ${jua}`;
@@ -1565,7 +1586,7 @@ async function renderCertificate() {
   g.shadowColor = 'rgba(0,0,0,.5)';
   g.shadowBlur = 18;
   g.shadowOffsetY = 6;
-  g.fillText('2027 새해 포도 12알 🍇', CW / 2, 248);
+  g.fillText('2027 새해 청포도 12알', CW / 2, 248);
   g.shadowColor = 'transparent';
   g.shadowBlur = 0;
   g.shadowOffsetY = 0;
@@ -1627,7 +1648,7 @@ async function renderCertificate() {
   // 푸터
   g.font = `700 30px ${sans}`;
   g.fillStyle = 'rgba(255,255,255,.72)';
-  g.fillText('2026.12.31 → 2027 · 얼굴 인식 포도 12알 챌린지', CW / 2, CH - 82);
+  g.fillText('2026.12.31 → 2027 · 얼굴 인식 청포도 12알 챌린지', CW / 2, CH - 82);
 
   const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
   if (!blob) throw new Error('toBlob failed');
@@ -1649,13 +1670,13 @@ btnSaveCert.addEventListener('click', () => {
     a.href = S.certUrl;
     const d = new Date();
     const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    a.download = `2027-새해-포도12알-${stamp}.png`;
+    a.download = `2027-새해-청포도12알-${stamp}.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
-    resultNote.textContent = '저장했어요! 사진첩/다운로드 폴더를 확인해 보세요 🍇 (안 되면 사진을 길게 눌러 저장)';
+    resultNote.textContent = '저장했어요! 사진첩/다운로드 폴더를 확인해 보세요 🍃 (안 되면 사진을 길게 눌러 저장)';
   } catch (e) {
-    resultNote.textContent = '저장이 막혔어요. 사진을 길게 눌러 저장해 주세요 🍇';
+    resultNote.textContent = '저장이 막혔어요. 사진을 길게 눌러 저장해 주세요 🍃';
   }
 });
 
@@ -1701,7 +1722,7 @@ btnTouchStart.addEventListener('click', () => {
 let starting = false;
 
 function updateModeLabel() {
-  modeLabel.textContent = S.mode === 'challenge' ? '⏱ 12초' : '🍇 여유';
+  modeLabel.textContent = S.mode === 'challenge' ? '⏱ 12초' : '🍃 여유';
 }
 
 async function enterGameWithCamera() {
@@ -1768,8 +1789,8 @@ function enterTouchMode() {
   S.smoothed = 0;
   updateGaugeDom(0);
   readyTitle.textContent = '터치 모드 준비 완료!';
-  readyFace.textContent = '화면을 탭하면 포도를 먹어요 🍇';
-  hintEl.textContent = '탭해서 포도를 먹어요!';
+  readyFace.textContent = '화면을 탭하면 청포도를 먹어요 🍃';
+  hintEl.textContent = '탭해서 청포도를 먹어요!';
   hintEl.classList.remove('warn');
   setOverlay('overlayReady');
 }
@@ -1858,7 +1879,7 @@ function tick(now) {
     }
     if (S.state === 'ready') {
       readyFace.textContent = S.facePresent
-        ? '얼굴이 잘 보여요! 시작을 눌러주세요 🍇'
+        ? '얼굴이 잘 보여요! 시작을 눌러주세요 🍃'
         : '얼굴을 화면 가운데에 맞춰 주세요 👀';
     }
     if (S.state === 'playing') {
@@ -1868,8 +1889,8 @@ function tick(now) {
           hintEl.textContent = '얼굴이 화면에 보이게 해주세요 👀';
           hintEl.classList.add('warn');
         }
-      } else if (hintEl.classList.contains('warn') || hintEl.textContent !== '입을 크게 벌려 포도를 먹어보세요!') {
-        hintEl.textContent = '입을 크게 벌려 포도를 먹어보세요!';
+      } else if (hintEl.classList.contains('warn') || hintEl.textContent !== '입을 크게 벌려 청포도를 먹어보세요!') {
+        hintEl.textContent = '입을 크게 벌려 청포도를 먹어보세요!';
         hintEl.classList.remove('warn');
       }
     }
