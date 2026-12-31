@@ -1065,6 +1065,8 @@ function resetBoard() {
   }
   certImg.removeAttribute('src');
   settingsPanel.classList.add('hidden');
+  hintEl.classList.remove('warn');
+  updateGaugeDom(0);
 }
 
 // ---------- 카메라 & 모델 ----------
