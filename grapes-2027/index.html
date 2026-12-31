@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>2027 새해 포도 12알 🍇</title>
+<meta name="theme-color" content="#1a0b2e">
+<meta name="description" content="입을 벌리면 포도가 쏙! 얼굴 인식으로 포도 12알을 먹는 2027 새해 웹게임">
+<meta property="og:title" content="2027 새해 포도 12알 🍇">
+<meta property="og:description" content="입을 벌리면 포도가 쏙! 얼굴 인식으로 포도 12알 먹기">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍇</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffd76a;
+    --gold2: #ffb347;
+    --purple: #a855f7;
+    --pink: #f472b6;
+    --ink: #1a0b2e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    color: #fff;
+    background: #1a0b2e;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  button { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  /* ---------- 별 배경 ---------- */
+  .stars { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: #ffe9a8;
+    box-shadow: 0 0 6px 1px rgba(255, 220, 140, .8);
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+    animation-delay: var(--dl, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .12; transform: scale(.7); }
+    50% { opacity: .95; transform: scale(1.15); }
+  }
+
+  /* ---------- 공통 화면 ---------- */
+  .screen { position: fixed; inset: 0; z-index: 10; display: flex; }
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 65; }
+
+  #btnSound {
+    position: fixed; z-index: 70;
+    top: calc(env(safe-area-inset-top) + 12px); right: 12px;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .24);
+    background: rgba(20, 8, 42, .58);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    color: #fff; font-size: 19px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  #btnSound:active { transform: scale(.94); }
+
+  /* ---------- 시작 화면 ---------- */
+  #screenStart {
+    overflow-y: auto;
+    align-items: center; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 26px);
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(126, 58, 242, .48) 0%, transparent 60%),
+      radial-gradient(90% 60% at 100% 100%, rgba(37, 99, 235, .30) 0%, transparent 60%),
+      linear-gradient(180deg, #1a0b2e 0%, #2a1052 48%, #14163b 100%);
+  }
+  .start-wrap {
+    position: relative; z-index: 1;
+    width: min(420px, 100%);
+    display: flex; flex-direction: column; align-items: center; gap: 13px;
+    text-align: center;
+    margin: auto 0;
+  }
+  .hero { position: relative; padding-top: 42px; margin-top: -8px; }
+  .hero .leaf {
+    position: absolute; top: 2px; left: 50%; width: 104px;
+    transform: translateX(-54%);
+    z-index: 2;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
+  }
+  .bunch { position: relative; }
+  .bunch-big { width: 200px; height: 166px; }
+  .bunch-mini { position: absolute; z-index: 20; top: calc(env(safe-area-inset-top) + 66px); left: 50%; transform: translateX(-50%); width: 110px; height: 68px; pointer-events: none; }
+
+  .grape {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 27%, #fbe7ff 0%, #dcb4ff 14%, #a95bf0 42%, #6d28d9 72%, #3d1677 100%);
+    box-shadow: inset -2px -3px 6px rgba(30, 8, 70, .55), inset 2px 2px 5px rgba(255, 255, 255, .32), 0 4px 10px rgba(0, 0, 0, .38);
+    transform: translateX(-50%);
+    transition: opacity .25s ease, transform .25s ease, filter .25s ease;
+  }
+  .grape::after {
+    content: ""; position: absolute; left: 20%; top: 15%;
+    width: 28%; height: 18%; border-radius: 50%;
+    background: rgba(255, 255, 255, .78);
+    filter: blur(1px);
+    transform: rotate(-25deg);
+  }
+  .grape.eaten {
+    opacity: .15;
+    transform: translateX(-50%) scale(.68);
+    filter: grayscale(.8);
+  }
+  .grape.big {
+    box-shadow: inset -4px -6px 10px rgba(30, 8, 70, .55), inset 4px 4px 8px rgba(255, 255, 255, .35), 0 8px 16px rgba(0, 0, 0, .42);
+    animation: bob 3.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.23s);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
+  }
+
+  h1.title {
+    margin: 2px 0 0;
+    font-family: "Jua", "Pretendard Variable", Pretendard, sans-serif;
+    font-weight: 400;
+    font-size: clamp(31px, 9.2vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, .45);
+  }
+  h1.title .gold {
+    background: linear-gradient(180deg, #fff6d1 0%, #ffd76a 52%, #f59e0b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(245, 158, 11, .35));
+  }
+  .tagline { margin: 0; color: #ecdcff; opacity: .93; font-size: 15px; font-weight: 600; line-height: 1.4; }
+
+  .mode-select { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .mode-btn {
+    border: 1.5px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .06);
+    border-radius: 18px; padding: 12px 8px;
+    color: #fff; cursor: pointer;
+    display: flex; flex-direction: column; gap: 3px; align-items: center;
+    transition: border-color .2s, background .2s, box-shadow .2s, transform .12s;
+  }
+  .mode-btn:active { transform: scale(.97); }
+  .mode-btn .mt { font-weight: 800; font-size: 15px; }
+  .mode-btn .ms { font-size: 12px; opacity: .72; font-weight: 600; }
+  .mode-btn.selected {
+    border-color: #ffd76a;
+    background: linear-gradient(180deg, rgba(255, 215, 106, .22), rgba(168, 85, 247, .24));
+    box-shadow: 0 0 0 3px rgba(255, 215, 106, .14), 0 8px 20px rgba(124, 58, 237, .32);
+  }
+
+  .wish-input {
+    width: 100%; border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, .18);
+    background: rgba(10, 4, 24, .48);
+    color: #fff; padding: 14px 16px;
+    font-size: 15px; font-family: inherit; font-weight: 600;
+    text-align: center; outline: none;
+    -webkit-user-select: text; user-select: text;
+  }
+  .wish-input::placeholder { color: rgba(233, 217, 255, .5); font-weight: 500; }
+  .wish-input:focus { border-color: #ffd76a; }
+
+  .btn {
+    border: none; border-radius: 999px;
+    font-weight: 800; font-size: 16px; padding: 15px 20px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .12s, filter .2s, opacity .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary {
+    background: linear-gradient(180deg, #ffe08a 0%, #ffb347 100%);
+    color: #3a1c00;
+    box-shadow: 0 10px 26px rgba(255, 170, 60, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  .btn.camera { width: 100%; font-size: 17px; padding: 17px 20px; }
+  .btn.ghost {
+    background: rgba(255, 255, 255, .08); color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, .22);
+    width: 100%; padding: 14px 20px;
+  }
+  .btn.tiny { padding: 9px 20px; font-size: 13px; background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .2); }
+  .privacy-note { font-size: 12px; line-height: 1.55; color: rgba(233, 217, 255, .62); margin: 2px 0 0; }
+
+  /* ---------- 게임 화면 ---------- */
+  #screenGame { background: #12082a; }
+  .stage-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(126, 58, 242, .42), transparent 60%),
+      linear-gradient(180deg, #1a0b2e, #2a1052 48%, #14163b);
+  }
+  .stage-bg .stars { position: absolute; }
+  #video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; transform: scaleX(-1);
+    background: transparent;
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 4, 24, .58) 0%, transparent 22%, transparent 60%, rgba(10, 4, 24, .74) 100%);
+  }
+  .touch-layer { position: absolute; inset: 0; z-index: 15; display: none; }
+  .touch-layer.on { display: block; }
+
+  .hud {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: calc(env(safe-area-inset-top) + 12px) 64px 0 12px;
+    pointer-events: none;
+  }
+  .pill {
+    background: rgba(20, 8, 42, .62);
+    border: 1px solid rgba(255, 215, 130, .28);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 8px 14px;
+    font-weight: 800; font-size: 15px; white-space: nowrap;
+  }
+  .pill.timer { font-variant-numeric: tabular-nums; min-width: 74px; text-align: center; color: #ffe08a; }
+  .pill.timer.urgent { color: #ff7a90; animation: pulse .5s ease-in-out infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+  .pill.count { font-size: 17px; color: #fff; }
+  .pill.count b { color: #ffd76a; font-size: 18px; }
+  .pill.count .count-total { opacity: .78; margin-left: 2px; }
+  .pill.count.bump { animation: bump .3s ease; }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+  .bottom-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 0 14px calc(env(safe-area-inset-bottom) + 14px);
+    display: flex; flex-direction: column; gap: 10px;
+    pointer-events: none;
+  }
+  .hint {
+    text-align: center; font-size: 14px; font-weight: 700; color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .65);
+    min-height: 20px;
+  }
+  .hint.warn { color: #ffd76a; }
+  .gauge-row { display: flex; align-items: center; gap: 10px; }
+  .gauge-wrap {
+    flex: 1;
+    background: rgba(20, 8, 42, .62);
+    border: 1px solid rgba(255, 255, 255, .18);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 18px; padding: 10px 14px 12px;
+  }
+  .gauge-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; opacity: .88; margin-bottom: 8px; }
+  .gauge { position: relative; height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .15); }
+  .gauge-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7dd3fc, #a855f7 55%, #ffd76a 100%);
+    transform-origin: left center; transform: scaleX(0);
+    transition: transform .06s linear;
+  }
+  .gauge-fill.hot { box-shadow: 0 0 14px rgba(255, 215, 106, .9); }
+  .gauge-thr {
+    position: absolute; top: -5px; bottom: -5px; width: 3px;
+    border-radius: 2px; background: #ffd76a;
+    box-shadow: 0 0 8px rgba(255, 215, 106, .9);
+    left: 46%; transition: left .15s;
+  }
+  .icon-btn {
+    width: 46px; height: 46px; flex: none;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(20, 8, 42, .62);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    color: #fff; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; pointer-events: auto;
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .touch-eat {
+    width: 100%; padding: 19px; border-radius: 24px; border: none;
+    font-weight: 800; font-size: 20px; color: #3a1c00;
+    background: linear-gradient(180deg, #ffe08a, #ffb347);
+    box-shadow: 0 12px 30px rgba(255, 170, 60, .4);
+    cursor: pointer; pointer-events: auto;
+    animation: breathe 1.8s ease-in-out infinite;
+  }
+  .touch-eat:active { transform: scale(.97); }
+
+  .settings-panel {
+    position: absolute; z-index: 45;
+    right: 14px; bottom: calc(env(safe-area-inset-bottom) + 86px);
+    width: min(300px, calc(100vw - 28px));
+    background: rgba(26, 10, 52, .92);
+    border: 1px solid rgba(255, 215, 130, .3);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-radius: 22px; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  }
+  .settings-title { font-weight: 800; font-size: 15px; display: flex; justify-content: space-between; }
+  .settings-title span { color: #ffd76a; }
+  #sensRange { width: 100%; height: 30px; accent-color: #ffd76a; }
+  .settings-scale { display: flex; justify-content: space-between; font-size: 12px; opacity: .7; font-weight: 600; margin-top: -6px; }
+  .settings-note { margin: 0; font-size: 12px; opacity: .75; line-height: 1.45; }
+  .settings-panel .btn.tiny { align-self: flex-end; }
+
+  /* ---------- 오버레이 ---------- */
+  .center-overlay {
+    position: absolute; inset: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: center;
+    padding: 22px;
+    background: rgba(10, 4, 24, .34);
+  }
+  .overlay-card {
+    background: rgba(26, 10, 52, .82);
+    border: 1px solid rgba(255, 215, 130, .28);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-radius: 28px; padding: 26px 22px;
+    width: min(360px, 100%);
+    text-align: center;
+    display: flex; flex-direction: column; gap: 14px; align-items: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  }
+  .overlay-title { font-weight: 800; font-size: 18px; line-height: 1.45; }
+  .overlay-sub { font-size: 14px; line-height: 1.5; color: #e9d9ff; opacity: .9; font-weight: 600; }
+  .overlay-sub.small { font-size: 12px; opacity: .65; }
+  .spinner {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, .2); border-top-color: #ffd76a;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ready-btn {
+    width: 148px; height: 148px; border-radius: 50%; border: none;
+    font-family: "Jua", "Pretendard Variable", sans-serif; font-size: 40px;
+    color: #3a1c00;
+    background: radial-gradient(circle at 35% 30%, #fff3c4, #ffd76a 45%, #f59e0b);
+    box-shadow: 0 0 0 8px rgba(255, 215, 106, .18), 0 16px 40px rgba(245, 158, 11, .45);
+    cursor: pointer;
+    animation: breathe 1.8s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .ready-btn:active { transform: scale(.95); }
+
+  #overlayCountdown { background: transparent; pointer-events: none; }
+  .count-num {
+    font-family: "Jua", "Pretendard Variable", sans-serif;
+    font-size: clamp(110px, 34vw, 170px);
+    color: #ffd76a;
+    text-shadow: 0 8px 34px rgba(245, 158, 11, .65), 0 3px 0 rgba(120, 50, 0, .5);
+  }
+  .count-num.pop { animation: popin .72s cubic-bezier(.2, 1.4, .4, 1); }
+  @keyframes popin {
+    0% { transform: scale(.3); opacity: 0; }
+    60% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .err-emoji { font-size: 46px; line-height: 1; }
+  .err-msg { font-size: 16px; font-weight: 700; }
+  .err-msg small { display: inline-block; margin-top: 6px; font-weight: 500; font-size: 11px; opacity: .6; word-break: break-all; }
+  .err-msg b { color: #ffd76a; }
+
+  /* ---------- 결과 화면 ---------- */
+  #screenResult {
+    z-index: 60;
+    overflow-y: auto;
+    align-items: flex-start; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 22px);
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(126, 58, 242, .42) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(26, 11, 46, .93) 0%, rgba(42, 16, 82, .94) 50%, rgba(20, 22, 59, .96) 100%);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .result-card {
+    margin: auto; width: min(420px, 100%);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 10px; position: relative; z-index: 1;
+  }
+  .result-emoji { font-size: 58px; line-height: 1; animation: popin .6s cubic-bezier(.2, 1.6, .4, 1); }
+  .result-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard Variable", sans-serif; font-weight: 400;
+    font-size: clamp(35px, 10vw, 48px); line-height: 1.1;
+    background: linear-gradient(180deg, #fff6d1 0%, #ffd76a 55%, #f59e0b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(245, 158, 11, .4));
+  }
+  .result-sub { margin: 0; font-size: 15px; line-height: 1.6; color: #f3e8ff; font-weight: 600; }
+  .result-sub b { color: #ffd76a; font-size: 19px; }
+  .result-wish {
+    margin: 2px 0 0; font-size: 15px; font-weight: 700; color: #ffe9a8;
+    background: rgba(255, 215, 106, .12);
+    border: 1px solid rgba(255, 215, 106, .35);
+    padding: 10px 16px; border-radius: 16px; max-width: 100%;
+    word-break: break-word; line-height: 1.45;
+  }
+  .cert-wrap {
+    width: min(235px, 62vw);
+    border-radius: 18px; overflow: hidden;
+    border: 2px solid rgba(255, 215, 130, .55);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+    background: #1a0b2e;
+    margin-top: 4px;
+  }
+  .cert-wrap img { display: block; width: 100%; height: auto; }
+  .result-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .result-note { margin: 0; font-size: 12px; color: rgba(233, 217, 255, .72); line-height: 1.5; min-height: 16px; }
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="btnSound" type="button" aria-label="소리 끄기">🔊</button>
+
+<!-- ================= 시작 화면 ================= -->
+<section id="screenStart" class="screen">
+  <div class="stars" id="starsStart" aria-hidden="true"></div>
+  <div class="start-wrap">
+    <div class="hero">
+      <svg class="leaf" viewBox="0 0 120 70" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+          <linearGradient id="lg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+        </defs>
+        <path d="M60 66 C 46 46, 20 38, 6 18 C 28 8, 56 14, 62 44 Z" fill="url(#lg1)"/>
+        <path d="M60 66 C 74 46, 100 38, 114 18 C 92 8, 64 14, 58 44 Z" fill="url(#lg2)"/>
+        <path d="M60 68 L 60 40" stroke="#7c4a1e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M60 40 L 60 22" stroke="#7c4a1e" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div class="bunch bunch-big" id="heroBunch" aria-hidden="true"></div>
+    </div>
+
+    <h1 class="title">2027 새해<br><span class="gold">포도 12알</span> 🍇</h1>
+    <p class="tagline">입을 벌리면 포도가 쏙! 얼굴 인식으로 12알 먹기</p>
+
+    <div class="mode-select" role="radiogroup" aria-label="게임 모드">
+      <button type="button" class="mode-btn selected" data-mode="challenge" role="radio" aria-checked="true">
+        <span class="mt">⏱ 12초 챌린지</span>
+        <span class="ms">12초 안에 12알!</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="casual" role="radio" aria-checked="false">
+        <span class="mt">🍇 여유롭게 먹기</span>
+        <span class="ms">시간 기록 측정</span>
+      </button>
+    </div>
+
+    <input id="wishInput" class="wish-input" type="text" maxlength="40" placeholder="2027년 소원 한 줄 (선택)" autocomplete="off">
+
+    <button id="btnCameraStart" type="button" class="btn primary camera">📷 카메라로 시작하기</button>
+    <button id="btnTouchStart" type="button" class="btn ghost">👆 터치로 먹기</button>
+    <p class="privacy-note">🔒 카메라는 이 기기에서만 쓰여요.<br>얼굴 영상은 어디에도 저장·전송되지 않아요.</p>
+  </div>
+</section>
+
+<!-- ================= 게임 화면 ================= -->
+<section id="screenGame" class="screen hidden">
+  <div class="stage-bg" id="stageBg"><div class="stars" id="starsGame" aria-hidden="true"></div></div>
+  <video id="video" playsinline autoplay muted></video>
+  <div class="vignette"></div>
+  <div class="touch-layer" id="touchLayer"></div>
+
+  <header class="hud">
+    <span class="pill" id="modeLabel">⏱ 12초</span>
+    <span class="pill timer" id="timer">12.0</span>
+    <span class="pill count" id="countPill"><b id="countNow">0</b><span class="count-total">/ 12</span></span>
+  </header>
+  <div class="bunch-mini" id="bunchMini" aria-hidden="true"></div>
+
+  <div class="bottom-bar">
+    <div class="hint" id="hint"></div>
+    <div class="gauge-row">
+      <div class="gauge-wrap">
+        <div class="gauge-head"><span>👄 입 벌림</span><span id="gaugeVal">0%</span></div>
+        <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div><div class="gauge-thr" id="gaugeThr"></div></div>
+      </div>
+      <button id="btnSettings" type="button" class="icon-btn" aria-label="민감도 설정">⚙️</button>
+    </div>
+    <button id="touchEatBtn" type="button" class="touch-eat hidden">🍇 탭해서 먹기</button>
+  </div>
+
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="settings-title">입 벌림 민감도 <span id="sensLabel">6</span></div>
+    <input type="range" id="sensRange" min="1" max="10" step="1" value="6">
+    <div class="settings-scale"><span>둔감</span><span>민감</span></div>
+    <p class="settings-note">입이 잘 안 열리는 느낌이면 오른쪽으로! 바꾸면 바로 적용돼요.</p>
+    <button id="btnCloseSettings" type="button" class="btn tiny">닫기</button>
+  </div>
+
+  <div id="overlayLoading" class="center-overlay hidden">
+    <div class="overlay-card">
+      <div class="spinner"></div>
+      <div id="loadingText" class="overlay-title">얼굴 인식 모델 불러오는 중...</div>
+      <div class="overlay-sub">잠깐만요! 첫 로딩은 몇 초 걸려요</div>
+    </div>
+  </div>
+
+  <div id="overlayReady" class="center-overlay hidden">
+    <div class="overlay-card">
+      <div id="readyTitle" class="overlay-title">준비 완료!</div>
+      <div id="readyFace" class="overlay-sub">얼굴을 화면 가운데에 맞춰 주세요 👀</div>
+      <button id="btnReady" type="button" class="ready-btn">시작!</button>
+      <div class="overlay-sub small">버튼을 누르면 3·2·1 후 시작!</div>
+    </div>
+  </div>
+
+  <div id="overlayCountdown" class="center-overlay hidden">
+    <div id="countNum" class="count-num">3</div>
+  </div>
+
+  <div id="overlayError" class="center-overlay hidden">
+    <div class="overlay-card">
+      <div class="err-emoji">😢</div>
+      <div id="errorMsg" class="overlay-title err-msg"></div>
+      <button id="errorTouchBtn" type="button" class="btn primary" style="width:100%">👆 터치로 먹기</button>
+      <button id="errorRetryBtn" type="button" class="btn ghost">🔄 다시 시도</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 결과 화면 ================= -->
+<section id="screenResult" class="screen hidden">
+  <div class="stars" id="starsResult" aria-hidden="true"></div>
+  <div class="result-card">
+    <div id="resultEmoji" class="result-emoji">🎉</div>
+    <h2 id="resultTitle" class="result-title">12 / 12 완주!</h2>
+    <p id="resultSub" class="result-sub"></p>
+    <p id="resultWish" class="result-wish hidden"></p>
+    <div id="certWrap" class="cert-wrap hidden"><img id="certImg" alt="2027 새해 포도 12알 인증 사진"></div>
+    <div class="result-actions">
+      <button id="btnSaveCert" type="button" class="btn primary">📸 인증 사진 저장</button>
+      <button id="btnRetry" type="button" class="btn ghost">🔁 다시 하기</button>
+      <button id="btnHome" type="button" class="btn ghost">🏠 처음으로</button>
+    </div>
+    <p id="resultNote" class="result-note"></p>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:99;background:#1a0b2e">이 게임은 JavaScript가 필요해요 🙏</p></noscript>
+
+<script type="module">
+/* =========================================================
+   2027 새해 포도 12알 — 얼굴 인식 웹게임
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+
+// ---------- 상수 ----------
+const TOTAL = 12;
+const CHALLENGE_SECONDS = 12;
+const MP_VERSION = '0.10.14';
+const MP_BASES = [
+  `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}`,
+  `https://unpkg.com/@mediapipe/tasks-vision@${MP_VERSION}`,
+];
+const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+
+// 포도송이 배치 (r: 위→아래 행 0..3, x: 가운데 기준 단위) — 먹는 순서는 아래 행부터
+const ORDER = [
+  { r: 3, x: -0.5 }, { r: 3, x: 0.5 },
+  { r: 2, x: -1.0 }, { r: 2, x: 0.0 }, { r: 2, x: 1.0 },
+  { r: 1, x: -1.5 }, { r: 1, x: -0.5 }, { r: 1, x: 0.5 }, { r: 1, x: 1.5 },
+  { r: 0, x: -1.0 }, { r: 0, x: 0.0 }, { r: 0, x: 1.0 },
+];
+
+// ---------- DOM ----------
+const screenStart = $('screenStart');
+const screenGame = $('screenGame');
+const screenResult = $('screenResult');
+const fx = $('fx');
+const ctx = fx.getContext('2d');
+const video = $('video');
+const touchLayer = $('touchLayer');
+const hintEl = $('hint');
+const gaugeFill = $('gaugeFill');
+const gaugeThr = $('gaugeThr');
+const gaugeVal = $('gaugeVal');
+const timerEl = $('timer');
+const countNow = $('countNow');
+const countPill = $('countPill');
+const modeLabel = $('modeLabel');
+const bunchMini = $('bunchMini');
+const heroBunch = $('heroBunch');
+const btnSound = $('btnSound');
+const btnCameraStart = $('btnCameraStart');
+const btnTouchStart = $('btnTouchStart');
+const wishInput = $('wishInput');
+const btnSettings = $('btnSettings');
+const settingsPanel = $('settingsPanel');
+const btnCloseSettings = $('btnCloseSettings');
+const sensRange = $('sensRange');
+const sensLabel = $('sensLabel');
+const touchEatBtn = $('touchEatBtn');
+const overlayLoading = $('overlayLoading');
+const overlayReady = $('overlayReady');
+const overlayCountdown = $('overlayCountdown');
+const overlayError = $('overlayError');
+const loadingText = $('loadingText');
+const readyTitle = $('readyTitle');
+const readyFace = $('readyFace');
+const btnReady = $('btnReady');
+const countNum = $('countNum');
+const errorMsg = $('errorMsg');
+const errorTouchBtn = $('errorTouchBtn');
+const errorRetryBtn = $('errorRetryBtn');
+const resultEmoji = $('resultEmoji');
+const resultTitle = $('resultTitle');
+const resultSub = $('resultSub');
+const resultWish = $('resultWish');
+const certWrap = $('certWrap');
+const certImg = $('certImg');
+const btnSaveCert = $('btnSaveCert');
+const btnRetry = $('btnRetry');
+const btnHome = $('btnHome');
+const resultNote = $('resultNote');
+
+// ---------- 상태 ----------
+const S = {
+  mode: 'challenge',      // challenge | casual
+  cameraMode: false,
+  state: 'start',         // start | loading | ready | countdown | playing | cleared | timeup | error
+  eaten: 0,
+  armed: true,
+  smoothed: 0,
+  touchPulse: 0,
+  lastEat: 0,
+  faceSeenAt: 0,
+  facePresent: false,
+  mouth: null,
+  startTime: 0,
+  elapsed: 0,
+  finishAt: 0,
+  locked: false,
+  done: false,
+  wish: '',
+  sens: 6,
+  thr: 0.46,
+  muted: false,
+  certUrl: null,
+  certBlob: null,
+};
+
+const sensToThr = (v) => 0.88 - v * 0.07; // 1 → 0.81(둔감) ... 10 → 0.18(민감)
+
+try { S.muted = localStorage.getItem('grape2027.muted') === '1'; } catch (e) {}
+try {
+  const sv = parseInt(localStorage.getItem('grape2027.sens') || '', 10);
+  if (sv >= 1 && sv <= 10) S.sens = sv;
+} catch (e) {}
+S.thr = sensToThr(S.sens);
+
+// ---------- 오디오 ----------
+let ac = null;
+function ensureAudio() {
+  try {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ac = new AC();
+    }
+    if (ac.state === 'suspended') ac.resume();
+  } catch (e) {}
+}
+function tone(f0, f1, dur, type, vol, delay = 0) {
+  if (S.muted || !ac) return;
+  try {
+    const t0 = ac.currentTime + delay;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(Math.max(1, f0), t0);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(ac.destination);
+    o.start(t0);
+    o.stop(t0 + dur + 0.03);
+  } catch (e) {}
+}
+function noise(dur, vol, delay = 0, center = 1000) {
+  if (S.muted || !ac) return;
+  try {
+    const t0 = ac.currentTime + delay;
+    const len = Math.max(1, Math.floor(ac.sampleRate * dur));
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const f = ac.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = center;
+    f.Q.value = 0.9;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t0);
+  } catch (e) {}
+}
+const sfx = {
+  tap() { tone(700, 900, 0.05, 'sine', 0.06); },
+  pop() { tone(640, 240, 0.09, 'triangle', 0.22); noise(0.05, 0.08, 0, 1800); },
+  burst() { tone(320, 980, 0.13, 'sine', 0.14); noise(0.08, 0.06, 0, 2600); },
+  tick() { tone(880, 880, 0.06, 'square', 0.055); },
+  go() { tone(660, 1320, 0.28, 'triangle', 0.16); },
+  fanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, i) => {
+      tone(f, f, 0.22, 'triangle', 0.16, i * 0.12);
+      tone(f * 2, f * 2, 0.18, 'sine', 0.05, i * 0.12);
+    });
+    notes.forEach((f) => tone(f, f, 0.7, 'triangle', 0.075, 0.55));
+    noise(0.4, 0.05, 0.5, 5000);
+  },
+  timeup() {
+    tone(440, 330, 0.25, 'triangle', 0.14);
+    tone(330, 220, 0.35, 'triangle', 0.14, 0.22);
+  },
+};
+function syncSoundBtn() {
+  btnSound.textContent = S.muted ? '🔇' : '🔊';
+  btnSound.setAttribute('aria-label', S.muted ? '소리 켜기' : '소리 끄기');
+}
+btnSound.addEventListener('click', () => {
+  ensureAudio();
+  S.muted = !S.muted;
+  try { localStorage.setItem('grape2027.muted', S.muted ? '1' : '0'); } catch (e) {}
+  syncSoundBtn();
+  if (!S.muted) sfx.tap();
+});
+
+// ---------- 별 ----------
+function buildStars(layer, n) {
+  if (!layer || layer.dataset.built) return;
+  layer.dataset.built = '1';
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    const size = 1.5 + Math.random() * 2.6;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100).toFixed(2) + '%';
+    s.style.top = (Math.random() * 100).toFixed(2) + '%';
+    s.style.setProperty('--d', (2.2 + Math.random() * 3).toFixed(2) + 's');
+    s.style.setProperty('--dl', (-Math.random() * 4).toFixed(2) + 's');
+    frag.appendChild(s);
+  }
+  layer.appendChild(frag);
+}
+buildStars($('starsStart'), 46);
+buildStars($('starsGame'), 46);
+buildStars($('starsResult'), 40);
+
+// ---------- 포도송이 ----------
+let miniDots = [];
+function buildBunch(el, unit, rowH, size, big) {
+  el.innerHTML = '';
+  const dots = [];
+  ORDER.forEach((o, i) => {
+    const d = document.createElement('span');
+    d.className = 'grape' + (big ? ' big' : '');
+    d.style.left = `calc(50% + ${o.x * unit}px)`;
+    d.style.top = `${o.r * rowH}px`;
+    d.style.width = size + 'px';
+    d.style.height = size + 'px';
+    if (big) d.style.setProperty('--i', String(i));
+    el.appendChild(d);
+    dots.push(d);
+  });
+  return dots;
+}
+buildBunch(heroBunch, 42, 40, 38, true);
+miniDots = buildBunch(bunchMini, 18, 17, 16, false);
+
+// ---------- 캔버스(파티클) ----------
+let VW = window.innerWidth;
+let VH = window.innerHeight;
+let DPR = 1;
+function resizeFx() {
+  VW = window.innerWidth;
+  VH = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  fx.width = Math.round(VW * DPR);
+  fx.height = Math.round(VH * DPR);
+  fx.style.width = VW + 'px';
+  fx.style.height = VH + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resizeFx);
+window.addEventListener('orientationchange', () => setTimeout(resizeFx, 250));
+resizeFx();
+
+const parts = [];   // 폭발 파티클 / 링 / +1
+const flies = [];   // 날아가는 포도
+const confetti = [];
+let confettiUntil = 0;
+let confettiAcc = 0;
+
+const PARTICLE_COLORS = ['#a855f7', '#c084fc', '#ffd76a', '#f472b6', '#ffffff', '#7dd3fc'];
+
+function spawnBurst(x, y, power = 1) {
+  const n = Math.round(18 * power);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = (90 + Math.random() * 330) * power;
+    parts.push({
+      kind: 'dot', x, y,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 70,
+      g: 640, life: 0, max: 0.55 + Math.random() * 0.5,
+      size: 3 + Math.random() * 5,
+      color: PARTICLE_COLORS[i % PARTICLE_COLORS.length],
+    });
+  }
+  parts.push({ kind: 'ring', x, y, life: 0, max: 0.42, color: '#ffd76a' });
+  parts.push({ kind: 'text', x, y: y - 12, vx: 0, vy: -110, g: 0, life: 0, max: 0.9, text: '+1', color: '#ffe08a' });
+}
+function spawnConfetti() {
+  const colors = ['#a855f7', '#c084fc', '#ffd76a', '#f472b6', '#7dd3fc', '#ffffff', '#fb923c'];
+  confetti.push({
+    x: Math.random() * VW, y: -20 - Math.random() * 50,
+    vx: (Math.random() * 2 - 1) * 70, vy: 140 + Math.random() * 220,
+    w: 7 + Math.random() * 8, h: 10 + Math.random() * 10,
+    rot: Math.random() * Math.PI * 2, vr: (Math.random() * 2 - 1) * 7,
+    phase: Math.random() * Math.PI * 2, ph: 2 + Math.random() * 4,
+    sway: 30 + Math.random() * 60,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  });
+}
+
+function updateFx(now, dt) {
+  // 포도 비행 → 도착하면 팡!
+  for (let i = flies.length - 1; i >= 0; i--) {
+    const f = flies[i];
+    if (now >= f.t0 + f.dur) {
+      flies.splice(i, 1);
+      spawnBurst(f.x1, f.y1, 1);
+      sfx.burst();
+    }
+  }
+  // 파티클
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.life += dt;
+    if (p.life >= p.max) { parts.splice(i, 1); continue; }
+    if (p.kind === 'dot' || p.kind === 'text') {
+      p.vy += (p.g || 0) * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.995;
+    }
+  }
+  // 컨페티
+  if (S.state === 'cleared' && now < confettiUntil) {
+    confettiAcc += dt * 95;
+    while (confettiAcc >= 1) { confettiAcc -= 1; spawnConfetti(); }
+  }
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const c = confetti[i];
+    c.vy += 180 * dt;
+    if (c.vy > 520) c.vy = 520;
+    c.phase += dt * c.ph;
+    c.x += (Math.sin(c.phase) * c.sway + c.vx) * dt;
+    c.y += c.vy * dt;
+    c.rot += c.vr * dt;
+    if (c.y > VH + 50) confetti.splice(i, 1);
+  }
+  // 터치 모드 게이지 펄스 감쇠
+  S.touchPulse *= Math.exp(-dt * 8);
+  if (S.touchPulse < 0.004) S.touchPulse = 0;
+}
+
+function drawGrapeCircle(g, x, y, r) {
+  const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+  gr.addColorStop(0, '#fbe7ff');
+  gr.addColorStop(0.16, '#dcb4ff');
+  gr.addColorStop(0.45, '#a95bf0');
+  gr.addColorStop(0.75, '#6d28d9');
+  gr.addColorStop(1, '#3d1677');
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fillStyle = gr;
+  g.fill();
+  g.beginPath();
+  g.ellipse(x - r * 0.3, y - r * 0.42, r * 0.3, r * 0.17, -0.4, 0, Math.PI * 2);
+  g.fillStyle = 'rgba(255,255,255,.72)';
+  g.fill();
+}
+
+function drawFx(now) {
+  ctx.clearRect(0, 0, VW, VH);
+
+  // 입 위치 링 (카메라 모드)
+  if (S.cameraMode && S.facePresent && S.mouth && (S.state === 'ready' || S.state === 'countdown' || S.state === 'playing')) {
+    const sc = Math.max(0, Math.min(1, S.smoothed));
+    const r = 30 + sc * 46;
+    const hot = sc >= S.thr;
+    ctx.beginPath();
+    ctx.arc(S.mouth.x, S.mouth.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(168, 85, 247, ${(0.10 + sc * 0.26).toFixed(3)})`;
+    ctx.fill();
+    ctx.lineWidth = hot ? 5 : 3.5;
+    ctx.strokeStyle = hot ? 'rgba(255, 215, 120, .95)' : 'rgba(255, 255, 255, .62)';
+    ctx.stroke();
+    // 작은 입술 점
+    ctx.beginPath();
+    ctx.arc(S.mouth.x, S.mouth.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = hot ? '#ffe08a' : 'rgba(255,255,255,.8)';
+    ctx.fill();
+  }
+
+  // 날아가는 포도
+  for (const f of flies) {
+    const t = Math.max(0, Math.min(1, (now - f.t0) / f.dur));
+    const e = 1 - Math.pow(1 - t, 2.2);
+    const cx = (f.x0 + f.x1) / 2;
+    const cy = Math.min(f.y0, f.y1) - 70;
+    const x = (1 - e) * (1 - e) * f.x0 + 2 * (1 - e) * e * cx + e * e * f.x1;
+    const y = (1 - e) * (1 - e) * f.y0 + 2 * (1 - e) * e * cy + e * e * f.y1;
+    const r = 18 * (1 - e * 0.22);
+    drawGrapeCircle(ctx, x, y, r);
+  }
+
+  // 파티클
+  for (const p of parts) {
+    const t = p.life / p.max;
+    const a = Math.max(0, 1 - t);
+    if (p.kind === 'dot') {
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * (1 - t * 0.3), 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (p.kind === 'ring') {
+      ctx.globalAlpha = a * 0.9;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 16 + t * 78, 0, Math.PI * 2);
+      ctx.lineWidth = 1 + (1 - t) * 5;
+      ctx.strokeStyle = p.color;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    } else if (p.kind === 'text') {
+      ctx.globalAlpha = a;
+      ctx.font = '800 28px "Pretendard Variable", Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(60, 20, 0, .65)';
+      ctx.strokeText(p.text, p.x, p.y);
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.text, p.x, p.y);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // 컨페티
+  for (const c of confetti) {
+    const sx = Math.cos(c.phase * 1.7);
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(c.rot);
+    ctx.scale(Math.max(0.25, Math.abs(sx)), 1);
+    ctx.fillStyle = c.color;
+    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+    ctx.restore();
+  }
+}
+
+// ---------- 화면 전환 ----------
+function showScreen(name) {
+  screenStart.classList.toggle('hidden', name !== 'start');
+  screenResult.classList.toggle('hidden', name !== 'result');
+  if (name === 'start') screenGame.classList.add('hidden');
+  if (name === 'game' || name === 'result') screenGame.classList.remove('hidden');
+}
+function setOverlay(id) {
+  const map = { overlayLoading, overlayReady, overlayCountdown, overlayError };
+  Object.keys(map).forEach((k) => map[k].classList.toggle('hidden', k !== id));
+}
+
+// ---------- 모드 선택 ----------
+function selectMode(m) {
+  S.mode = m;
+  document.querySelectorAll('.mode-btn').forEach((b) => {
+    const on = b.dataset.mode === m;
+    b.classList.toggle('selected', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  modeLabel.textContent = m === 'challenge' ? '⏱ 12초' : '🍇 여유';
+  timerEl.textContent = m === 'challenge' ? CHALLENGE_SECONDS.toFixed(1) : '0.0';
+}
+document.querySelectorAll('.mode-btn').forEach((b) => {
+  b.addEventListener('click', () => { ensureAudio(); sfx.tap(); selectMode(b.dataset.mode); });
+});
+
+// ---------- 게이지 ----------
+let lastGaugeInt = -1;
+function updateGaugeDom(v) {
+  const pct = Math.max(0, Math.min(1, v));
+  gaugeFill.style.transform = `scaleX(${pct.toFixed(3)})`;
+  gaugeFill.classList.toggle('hot', pct >= S.thr);
+  const n = Math.round(pct * 100);
+  if (n !== lastGaugeInt) {
+    lastGaugeInt = n;
+    gaugeVal.textContent = n + '%';
+  }
+}
+function applySens(v) {
+  S.sens = v;
+  S.thr = sensToThr(v);
+  sensLabel.textContent = String(v);
+  gaugeThr.style.left = (S.thr * 100).toFixed(1) + '%';
+  try { localStorage.setItem('grape2027.sens', String(v)); } catch (e) {}
+}
+sensRange.value = String(S.sens);
+applySens(S.sens);
+sensRange.addEventListener('input', () => applySens(parseInt(sensRange.value, 10) || 6));
+btnSettings.addEventListener('click', (e) => {
+  e.stopPropagation();
+  ensureAudio(); sfx.tap();
+  settingsPanel.classList.toggle('hidden');
+});
+btnCloseSettings.addEventListener('click', () => settingsPanel.classList.add('hidden'));
+
+// ---------- 게임 보드 ----------
+function updateCount(pop) {
+  countNow.textContent = String(S.eaten);
+  if (pop) {
+    countPill.classList.remove('bump');
+    void countPill.offsetWidth;
+    countPill.classList.add('bump');
+  }
+}
+function resetBoard() {
+  S.eaten = 0;
+  S.armed = true;
+  S.smoothed = 0;
+  S.touchPulse = 0;
+  S.lastEat = 0;
+  S.finishAt = 0;
+  S.locked = false;
+  S.done = false;
+  S.elapsed = 0;
+  miniDots.forEach((d) => d.classList.remove('eaten'));
+  parts.length = 0;
+  flies.length = 0;
+  confetti.length = 0;
+  confettiUntil = 0;
+  updateCount(false);
+  timerEl.textContent = S.mode === 'challenge' ? CHALLENGE_SECONDS.toFixed(1) : '0.0';
+  timerEl.classList.remove('urgent');
+  resultNote.textContent = '';
+  if (S.certUrl) {
+    try { URL.revokeObjectURL(S.certUrl); } catch (e) {}
+    S.certUrl = null;
+    S.certBlob = null;
+  }
+  certImg.removeAttribute('src');
+  settingsPanel.classList.add('hidden');
+}
+
+// ---------- 카메라 & 모델 ----------
+let stream = null;
+let landmarker = null;
+let modelLoading = null;
+let lastVideoTime = -1;
+
+async function openCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    const e = new Error('getUserMedia not supported');
+    e.name = 'NotSupportedError';
+    throw e;
+  }
+  stopCamera();
+  const base = { audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } };
+  try {
+    stream = await navigator.mediaDevices.getUserMedia(base);
+  } catch (err) {
+    if (err && err.name === 'OverconstrainedError') {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user' } });
+    } else {
+      throw err;
+    }
+  }
+  video.srcObject = stream;
+  video.muted = true;
+  video.playsInline = true;
+  try { await video.play(); } catch (e) {}
+  S.faceSeenAt = 0;
+  lastVideoTime = -1;
+}
+function stopCamera() {
+  if (stream) {
+    try { stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+    stream = null;
+  }
+  if (video.srcObject) {
+    try { video.srcObject = null; } catch (e) {}
+  }
+  S.facePresent = false;
+  S.mouth = null;
+}
+
+async function ensureModel() {
+  if (landmarker) return landmarker;
+  if (modelLoading) return modelLoading;
+  modelLoading = (async () => {
+    let mod = null;
+    let baseUsed = null;
+    let lastErr = null;
+    for (const base of MP_BASES) {
+      try {
+        const m = await import(base + '/vision_bundle.mjs');
+        if (m && m.FaceLandmarker && m.FilesetResolver) { mod = m; baseUsed = base; break; }
+      } catch (e) { lastErr = e; }
+    }
+    if (!mod) throw (lastErr || new Error('MediaPipe CDN import failed'));
+    const fileset = await mod.FilesetResolver.forVisionTasks(baseUsed + '/wasm');
+    const opts = (delegate) => ({
+      baseOptions: { modelAssetPath: MODEL_URL, delegate },
+      runningMode: 'VIDEO',
+      numFaces: 1,
+      outputFaceBlendshapes: true,
+      outputFacialTransformationMatrixes: false,
+    });
+    try {
+      landmarker = await mod.FaceLandmarker.createFromOptions(fileset, opts('GPU'));
+    } catch (e1) {
+      landmarker = await mod.FaceLandmarker.createFromOptions(fileset, opts('CPU'));
+    }
+    return landmarker;
+  })();
+  try {
+    return await modelLoading;
+  } catch (e) {
+    modelLoading = null;
+    throw e;
+  }
+}
+
+function mapVideoPoint(nx, ny) {
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  if (!vw || !vh) return null;
+  const rect = video.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  const scale = Math.max(rect.width / vw, rect.height / vh);
+  const dw = vw * scale;
+  const dh = vh * scale;
+  const ox = (rect.width - dw) / 2;
+  const oy = (rect.height - dh) / 2;
+  const x = rect.left + ox + nx * dw;
+  const y = rect.top + oy + ny * dh;
+  return { x: rect.left + rect.width - (ox + nx * dw), y };
+}
+
+function detectFace(now) {
+  if (!S.cameraMode || !landmarker || !video.videoWidth || video.readyState < 2) return;
+  if (video.currentTime === lastVideoTime) return;
+  lastVideoTime = video.currentTime;
+  let res = null;
+  try {
+    res = landmarker.detectForVideo(video, now);
+  } catch (e) {
+    return;
+  }
+  const lm = res && res.faceLandmarks && res.faceLandmarks[0];
+  if (!lm) {
+    S.facePresent = false;
+    S.mouth = null;
+    S.smoothed *= 0.8;
+    return;
+  }
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
+  const dx = (i) => lm[i].x * vw;
+  const dy = (i) => lm[i].y * vh;
+  const faceH = Math.hypot(dx(10) - dx(152), dy(10) - dy(152)) || 1;
+  const mouthGap = Math.hypot(dx(13) - dx(14), dy(13) - dy(14));
+  const ratio = mouthGap / faceH;
+
+  let jaw = 0;
+  const cats = res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories;
+  if (cats) {
+    for (const c of cats) {
+      if (c.categoryName === 'jawOpen') { jaw = c.score || 0; break; }
+    }
+  }
+  const ratioNorm = Math.max(0, Math.min(1, (ratio - 0.05) / 0.21));
+  const raw = Math.max(jaw, ratioNorm * 0.95);
+  S.smoothed = S.smoothed * 0.5 + raw * 0.5;
+
+  const pt = mapVideoPoint((lm[13].x + lm[14].x) / 2, (lm[13].y + lm[14].y) / 2);
+  if (pt) {
+    S.mouth = pt;
+    S.facePresent = true;
+    S.faceSeenAt = now;
+  }
+
+  if (S.state === 'playing' && !S.locked) {
+    if (S.armed && S.smoothed >= S.thr && now - S.lastEat > 90 && S.mouth) {
+      S.armed = false;
+      S.lastEat = now;
+      eatAt(S.mouth.x, S.mouth.y);
+    } else if (!S.armed && S.smoothed < S.thr * 0.55) {
+      S.armed = true;
+    }
+  }
+}
+
+// ---------- 먹기 ----------
+function eatAt(x, y) {
+  if (S.state !== 'playing' || S.locked || S.eaten >= TOTAL) return;
+  const idx = S.eaten;
+  const dot = miniDots[idx];
+  let sx = VW / 2;
+  let sy = 110;
+  if (dot) {
+    const r = dot.getBoundingClientRect();
+    if (r.width) { sx = r.left + r.width / 2; sy = r.top + r.height / 2; }
+  }
+  flies.push({ x0: sx, y0: sy, x1: x, y1: y, t0: performance.now(), dur: 240 });
+  sfx.pop();
+  S.eaten = idx + 1;
+  if (dot) dot.classList.add('eaten');
+  updateCount(true);
+  if (S.eaten >= TOTAL) {
+    S.locked = true;
+    S.finishAt = performance.now();
+    setTimeout(() => {
+      if (S.state === 'playing' && S.eaten >= TOTAL) finishRound(true);
+    }, 250);
+  }
+}
+
+function onTouchEat(e) {
+  if (S.state !== 'playing' || S.cameraMode) return;
+  const now = performance.now();
+  if (now - S.lastEat < 120) return;
+  S.lastEat = now;
+  const x = (typeof e.clientX === 'number') ? e.clientX : VW / 2;
+  const y = (typeof e.clientY === 'number') ? e.clientY : VH / 2;
+  S.touchPulse = 1;
+  sfx.tap();
+  eatAt(x, y);
+}
+touchLayer.addEventListener('pointerdown', onTouchEat);
+touchEatBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  onTouchEat(e);
+});
+
+// ---------- 타이머 & 라운드 ----------
+function updateTimer(now) {
+  if (S.locked) return;
+  const el = (now - S.startTime) / 1000;
+  if (S.mode === 'challenge') {
+    const remain = Math.max(0, CHALLENGE_SECONDS - el);
+    timerEl.textContent = remain.toFixed(1);
+    timerEl.classList.toggle('urgent', remain <= 3.05);
+    if (remain <= 0) finishRound(false);
+  } else {
+    timerEl.textContent = el.toFixed(1);
+  }
+}
+
+let cdSeq = 0;
+function beginCountdown() {
+  S.state = 'countdown';
+  S.locked = false;
+  S.done = false;
+  S.eaten = 0;
+  S.smoothed = 0;
+  S.touchPulse = 0;
+  S.armed = true;
+  S.lastEat = 0;
+  parts.length = 0;
+  flies.length = 0;
+  miniDots.forEach((d) => d.classList.remove('eaten'));
+  updateCount(false);
+  timerEl.textContent = S.mode === 'challenge' ? CHALLENGE_SECONDS.toFixed(1) : '0.0';
+  timerEl.classList.remove('urgent');
+  hintEl.classList.remove('warn');
+  hintEl.textContent = '';
+  setOverlay('overlayCountdown');
+
+  const seq = ++cdSeq;
+  const steps = ['3', '2', '1', '시작!'];
+  let i = 0;
+  const showStep = () => {
+    if (seq !== cdSeq) return;
+    if (i >= steps.length) {
+      setOverlay(null);
+      startPlay();
+      return;
+    }
+    countNum.textContent = steps[i];
+    countNum.classList.remove('pop');
+    void countNum.offsetWidth;
+    countNum.classList.add('pop');
+    if (i < 3) sfx.tick(); else sfx.go();
+    i++;
+    setTimeout(showStep, i === steps.length ? 640 : 780);
+  };
+  showStep();
+}
+
+function startPlay() {
+  S.state = 'playing';
+  S.startTime = performance.now();
+  S.armed = true;
+  S.smoothed = 0;
+  S.lastEat = 0;
+  S.done = false;
+  S.locked = false;
+  S.finishAt = 0;
+  if (S.cameraMode) {
+    hintEl.textContent = '입을 크게 벌려 포도를 먹어보세요!';
+  } else {
+    hintEl.textContent = '탭해서 포도를 먹어요!';
+  }
+  hintEl.classList.remove('warn');
+}
+
+function finishRound(cleared) {
+  if (S.state !== 'playing' || S.done) return;
+  S.done = true;
+  if (cleared) {
+    S.state = 'cleared';
+    const endAt = S.finishAt || performance.now();
+    S.elapsed = Math.max(0, (endAt - S.startTime) / 1000);
+    sfx.fanfare();
+    bigCelebration();
+    showResult(true);
+  } else {
+    S.state = 'timeup';
+    S.elapsed = CHALLENGE_SECONDS;
+    sfx.timeup();
+    showResult(false);
+  }
+}
+
+function bigCelebration() {
+  confettiUntil = performance.now() + 2600;
+  spawnBurst(VW / 2, VH * 0.42, 1.5);
+  setTimeout(() => spawnBurst(VW * 0.2, VH * 0.3, 1), 160);
+  setTimeout(() => spawnBurst(VW * 0.8, VH * 0.3, 1), 330);
+}
+
+// ---------- 결과 ----------
+async function showResult(cleared) {
+  showScreen('result');
+  resultNote.textContent = '';
+  if (cleared) {
+    resultEmoji.textContent = '🎉';
+    resultTitle.textContent = '12 / 12 완주!';
+    if (S.mode === 'challenge') {
+      const remain = Math.max(0, CHALLENGE_SECONDS - S.elapsed);
+      resultSub.innerHTML = `<b>${S.elapsed.toFixed(2)}초</b> 만에 완주!<br>12초 중 <b>${remain.toFixed(1)}초</b> 남았어요`;
+    } else {
+      resultSub.innerHTML = `걸린 시간 <b>${S.elapsed.toFixed(2)}초</b>`;
+    }
+    if (S.wish) {
+      resultWish.textContent = '🌟 소원: ' + S.wish;
+      resultWish.classList.remove('hidden');
+    } else {
+      resultWish.classList.add('hidden');
+    }
+    certWrap.classList.remove('hidden');
+    btnSaveCert.classList.remove('hidden');
+    btnRetry.textContent = '🔁 다시 하기';
+    resultNote.textContent = '인증 사진은 이 기기에서만 만들어져요';
+    try {
+      await renderCertificate();
+      btnSaveCert.classList.remove('hidden');
+    } catch (e) {
+      certWrap.classList.add('hidden');
+      btnSaveCert.classList.add('hidden');
+      resultNote.textContent = '사진을 만들지 못했어요. 다시 하기를 눌러 주세요.';
+    }
+  } else {
+    resultEmoji.textContent = '⏰';
+    resultTitle.textContent = '시간 초과!';
+    resultSub.innerHTML = `12초 동안 <b>${S.eaten} / 12</b>알 먹었어요`;
+    resultWish.classList.add('hidden');
+    certWrap.classList.add('hidden');
+    btnSaveCert.classList.add('hidden');
+    btnRetry.textContent = '🔁 다시 도전';
+    resultNote.textContent = '아쉬워요! 한 번 더 도전해 봐요 💪';
+  }
+}
+
+function rr(g, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + rad, y);
+  g.arcTo(x + w, y, x + w, y + h, rad);
+  g.arcTo(x + w, y + h, x, y + h, rad);
+  g.arcTo(x, y + h, x, y, rad);
+  g.arcTo(x, y, x + w, y, rad);
+  g.closePath();
+}
+
+function wrapText(g, text, cx, y, maxWidth, lineHeight, maxLines) {
+  const chars = Array.from(text);
+  const lines = [];
+  let line = '';
+  for (const ch of chars) {
+    if (g.measureText(line + ch).width > maxWidth && line) {
+      lines.push(line);
+      line = ch;
+      if (lines.length >= maxLines) break;
+    } else {
+      line += ch;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  lines.forEach((ln, i) => g.fillText(ln, cx, y + i * lineHeight));
+}
+
+function drawBunchCanvas(g, cx, cy, scale) {
+  const unit = 56 * scale;
+  const rowH = 52 * scale;
+  const r = 27 * scale;
+  ORDER.forEach((o) => {
+    const x = cx + o.x * unit;
+    const y = cy + (o.r - 1.5) * rowH;
+    const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+    gr.addColorStop(0, '#fbe7ff');
+    gr.addColorStop(0.16, '#dcb4ff');
+    gr.addColorStop(0.45, '#a95bf0');
+    gr.addColorStop(0.75, '#6d28d9');
+    gr.addColorStop(1, '#3d1677');
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fillStyle = gr;
+    g.fill();
+    g.beginPath();
+    g.ellipse(x - r * 0.28, y - r * 0.38, r * 0.3, r * 0.18, -0.4, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,.65)';
+    g.fill();
+  });
+  g.strokeStyle = '#8a5a26';
+  g.lineWidth = 8 * scale;
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(cx, cy - 2.4 * rowH);
+  g.lineTo(cx, cy - 3.1 * rowH);
+  g.stroke();
+  g.save();
+  g.translate(cx, cy - 3.1 * rowH);
+  g.fillStyle = '#22c55e';
+  g.beginPath();
+  g.ellipse(-48 * scale, 8 * scale, 54 * scale, 22 * scale, 0.45, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#4ade80';
+  g.beginPath();
+  g.ellipse(48 * scale, 8 * scale, 54 * scale, 22 * scale, -0.45, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}
+
+async function renderCertificate() {
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
+    }
+  } catch (e) {}
+
+  const CW = 1080;
+  const CH = 1350;
+  const c = document.createElement('canvas');
+  c.width = CW;
+  c.height = CH;
+  const g = c.getContext('2d');
+
+  // 배경
+  const bg = g.createLinearGradient(0, 0, 0, CH);
+  bg.addColorStop(0, '#1a0b2e');
+  bg.addColorStop(0.5, '#2a1052');
+  bg.addColorStop(1, '#14163b');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, CW, CH);
+
+  // 별
+  for (let i = 0; i < 160; i++) {
+    g.globalAlpha = 0.2 + Math.random() * 0.6;
+    g.fillStyle = '#ffe9a8';
+    g.beginPath();
+    g.arc(Math.random() * CW, Math.random() * CH, 0.6 + Math.random() * 2.6, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+
+  const hasVideo = S.cameraMode && video.videoWidth > 0 && stream;
+  if (hasVideo) {
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    const sc = Math.max(CW / vw, CH / vh);
+    const dw = vw * sc;
+    const dh = vh * sc;
+    const dx = (CW - dw) / 2;
+    const dy = (CH - dh) / 2;
+    g.save();
+    g.translate(CW, 0);
+    g.scale(-1, 1);
+    g.drawImage(video, dx, dy, dw, dh);
+    g.restore();
+    const ov = g.createLinearGradient(0, 0, 0, CH);
+    ov.addColorStop(0, 'rgba(20,8,40,.64)');
+    ov.addColorStop(0.3, 'rgba(20,8,40,.10)');
+    ov.addColorStop(0.56, 'rgba(20,8,40,.68)');
+    ov.addColorStop(1, 'rgba(16,5,34,.97)');
+    g.fillStyle = ov;
+    g.fillRect(0, 0, CW, CH);
+  } else {
+    drawBunchCanvas(g, CW / 2, 480, 1.2);
+  }
+
+  // 금빛 프레임
+  g.strokeStyle = 'rgba(255,215,106,.92)';
+  g.lineWidth = 8;
+  rr(g, 34, 34, CW - 68, CH - 68, 46);
+  g.stroke();
+  g.strokeStyle = 'rgba(255,215,106,.38)';
+  g.lineWidth = 3;
+  rr(g, 54, 54, CW - 108, CH - 108, 34);
+  g.stroke();
+
+  // 모서리 반짝이
+  g.fillStyle = '#ffe08a';
+  g.font = '700 50px serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('✦', 104, 114);
+  g.fillText('✦', CW - 104, 114);
+  g.fillText('✦', 104, CH - 106);
+  g.fillText('✦', CW - 104, CH - 106);
+
+  const sans = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  const jua = '"Jua", "Pretendard Variable", Pretendard, sans-serif';
+
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = '#ffd76a';
+  g.font = `800 38px ${sans}`;
+  g.fillText('2027 NEW YEAR · GRAPE 12', CW / 2, 132);
+
+  // 제목
+  g.font = `400 82px ${jua}`;
+  const tg = g.createLinearGradient(0, 165, 0, 270);
+  tg.addColorStop(0, '#fff6d1');
+  tg.addColorStop(0.5, '#ffd76a');
+  tg.addColorStop(1, '#f59e0b');
+  g.fillStyle = tg;
+  g.shadowColor = 'rgba(0,0,0,.5)';
+  g.shadowBlur = 18;
+  g.shadowOffsetY = 6;
+  g.fillText('2027 새해 포도 12알 🍇', CW / 2, 248);
+  g.shadowColor = 'transparent';
+  g.shadowBlur = 0;
+  g.shadowOffsetY = 0;
+
+  // 점수
+  g.font = `400 176px ${jua}`;
+  g.fillStyle = tg;
+  g.shadowColor = 'rgba(0,0,0,.65)';
+  g.shadowBlur = 26;
+  g.shadowOffsetY = 8;
+  g.fillText('12 / 12', CW / 2, 880);
+  g.shadowColor = 'transparent';
+  g.shadowBlur = 0;
+  g.shadowOffsetY = 0;
+  g.font = `400 60px ${jua}`;
+  g.fillStyle = '#ffffff';
+  g.shadowColor = 'rgba(0,0,0,.6)';
+  g.shadowBlur = 14;
+  g.fillText('🎉 완주! 🎉', CW / 2, 964);
+  g.shadowColor = 'transparent';
+  g.shadowBlur = 0;
+
+  // 시간 알약
+  const sec = S.elapsed;
+  const timeStr = S.mode === 'challenge'
+    ? `⏱ ${sec.toFixed(2)}초 만에 완주!`
+    : `⏱ 걸린 시간 ${sec.toFixed(2)}초`;
+  g.font = `800 44px ${sans}`;
+  const tw = g.measureText(timeStr).width;
+  const pw = Math.min(CW - 140, tw + 88);
+  const ph = 84;
+  const px = (CW - pw) / 2;
+  const py = 1012;
+  g.fillStyle = 'rgba(255,215,106,.16)';
+  rr(g, px, py, pw, ph, 42);
+  g.fill();
+  g.strokeStyle = 'rgba(255,215,106,.75)';
+  g.lineWidth = 3;
+  rr(g, px, py, pw, ph, 42);
+  g.stroke();
+  g.fillStyle = '#ffe08a';
+  g.textBaseline = 'middle';
+  g.fillText(timeStr, CW / 2, py + ph / 2 + 2);
+
+  // 소원
+  g.textBaseline = 'alphabetic';
+  g.font = `700 42px ${sans}`;
+  g.fillStyle = '#ffffff';
+  g.shadowColor = 'rgba(0,0,0,.5)';
+  g.shadowBlur = 10;
+  if (S.wish) {
+    wrapText(g, `🌟 소원: ${S.wish}`, CW / 2, 1158, CW - 160, 56, 2);
+  } else {
+    g.fillText('🌟 2027년, 모든 소원이 이루어지길!', CW / 2, 1158);
+  }
+  g.shadowColor = 'transparent';
+  g.shadowBlur = 0;
+
+  // 푸터
+  g.font = `700 30px ${sans}`;
+  g.fillStyle = 'rgba(255,255,255,.72)';
+  g.fillText('2026.12.31 → 2027 · 얼굴 인식 포도 12알 챌린지', CW / 2, CH - 82);
+
+  const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+  if (!blob) throw new Error('toBlob failed');
+  if (S.certUrl) {
+    try { URL.revokeObjectURL(S.certUrl); } catch (e) {}
+  }
+  S.certBlob = blob;
+  S.certUrl = URL.createObjectURL(blob);
+  certImg.src = S.certUrl;
+}
+
+// ---------- 결과 버튼 ----------
+btnSaveCert.addEventListener('click', () => {
+  ensureAudio();
+  sfx.tap();
+  if (!S.certUrl) return;
+  try {
+    const a = document.createElement('a');
+    a.href = S.certUrl;
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    a.download = `2027-새해-포도12알-${stamp}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    resultNote.textContent = '저장했어요! 사진첩/다운로드 폴더를 확인해 보세요 🍇 (안 되면 사진을 길게 눌러 저장)';
+  } catch (e) {
+    resultNote.textContent = '저장이 막혔어요. 사진을 길게 눌러 저장해 주세요 🍇';
+  }
+});
+
+btnRetry.addEventListener('click', () => {
+  ensureAudio();
+  sfx.tap();
+  if (S.cameraMode && !(stream && stream.active)) {
+    enterGameWithCamera();
+    return;
+  }
+  showScreen('game');
+  resetBoard();
+  beginCountdown();
+});
+
+btnHome.addEventListener('click', () => {
+  ensureAudio();
+  sfx.tap();
+  cdSeq++;
+  stopCamera();
+  S.cameraMode = false;
+  S.state = 'start';
+  resetBoard();
+  showScreen('start');
+});
+
+// ---------- 시작 화면 버튼 ----------
+btnCameraStart.addEventListener('click', () => {
+  ensureAudio();
+  sfx.tap();
+  S.wish = (wishInput.value || '').trim().slice(0, 40);
+  S.cameraMode = true;
+  enterGameWithCamera();
+});
+btnTouchStart.addEventListener('click', () => {
+  ensureAudio();
+  sfx.tap();
+  S.wish = (wishInput.value || '').trim().slice(0, 40);
+  enterTouchMode();
+});
+
+// ---------- 카메라 게임 시작 ----------
+let starting = false;
+
+function updateModeLabel() {
+  modeLabel.textContent = S.mode === 'challenge' ? '⏱ 12초' : '🍇 여유';
+}
+
+async function enterGameWithCamera() {
+  if (starting) return;
+  starting = true;
+  S.cameraMode = true;
+  S.state = 'loading';
+  resetBoard();
+  updateModeLabel();
+  showScreen('game');
+  video.classList.remove('hidden');
+  touchLayer.classList.remove('on');
+  touchEatBtn.classList.add('hidden');
+  btnSettings.classList.remove('hidden');
+  settingsPanel.classList.add('hidden');
+  hintEl.textContent = '';
+  setOverlay('overlayLoading');
+  loadingText.textContent = '카메라를 준비하는 중...';
+
+  try {
+    await openCamera();
+  } catch (err) {
+    starting = false;
+    showCameraError(err);
+    return;
+  }
+
+  loadingText.textContent = '얼굴 인식 모델 불러오는 중...';
+  try {
+    await ensureModel();
+  } catch (err) {
+    starting = false;
+    showModelError(err);
+    return;
+  }
+
+  starting = false;
+  S.state = 'ready';
+  S.smoothed = 0;
+  S.armed = true;
+  readyTitle.textContent = '준비 완료!';
+  readyFace.textContent = '얼굴을 화면 가운데에 맞춰 주세요 👀';
+  hintEl.textContent = '얼굴이 화면에 보이게 해 주세요';
+  hintEl.classList.remove('warn');
+  setOverlay('overlayReady');
+  requestWakeLock();
+}
+
+function enterTouchMode() {
+  cdSeq++;
+  stopCamera();
+  S.cameraMode = false;
+  S.state = 'ready';
+  resetBoard();
+  updateModeLabel();
+  showScreen('game');
+  video.classList.add('hidden');
+  touchLayer.classList.add('on');
+  touchEatBtn.classList.remove('hidden');
+  btnSettings.classList.add('hidden');
+  settingsPanel.classList.add('hidden');
+  S.facePresent = false;
+  S.mouth = null;
+  S.smoothed = 0;
+  updateGaugeDom(0);
+  readyTitle.textContent = '터치 모드 준비 완료!';
+  readyFace.textContent = '화면을 탭하면 포도를 먹어요 🍇';
+  hintEl.textContent = '탭해서 포도를 먹어요!';
+  hintEl.classList.remove('warn');
+  setOverlay('overlayReady');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function bindErrorButtons() {
+  errorRetryBtn.onclick = () => {
+    ensureAudio();
+    sfx.tap();
+    enterGameWithCamera();
+  };
+  errorTouchBtn.onclick = () => {
+    ensureAudio();
+    sfx.tap();
+    enterTouchMode();
+  };
+}
+
+function showCameraError(err) {
+  S.state = 'error';
+  const name = (err && err.name) || '';
+  let msg;
+  if (name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError') {
+    msg = '카메라 권한이 거부됐어요.<br>주소창의 자물쇠/카메라 아이콘에서 <b>카메라 허용</b>으로 바꾼 뒤 다시 시도해 주세요.<br>권한 없이도 <b>터치로 먹기</b>가 가능해요!';
+  } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+    msg = '카메라를 찾을 수 없어요.<br>기기에 카메라가 없거나 사용할 수 없는 상태예요.<br><b>터치로 먹기</b>로 즐겨 주세요!';
+  } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+    msg = '카메라가 다른 앱에서 사용 중이에요.<br>다른 앱을 닫고 다시 시도해 주세요.<br>또는 <b>터치로 먹기</b>로 즐겨 주세요!';
+  } else if (name === 'NotSupportedError') {
+    msg = '이 브라우저에서는 카메라를 열 수 없어요.<br>HTTPS 주소를 Chrome/Safari에서 열어 주세요.<br><b>터치로 먹기</b>로도 플레이할 수 있어요!';
+  } else {
+    msg = '카메라를 여는 중 문제가 생겼어요.<br><small>' + escapeHtml(name + ' ' + ((err && err.message) || '')) + '</small><br><b>터치로 먹기</b>로도 플레이할 수 있어요!';
+  }
+  errorMsg.innerHTML = msg;
+  errorRetryBtn.classList.toggle('hidden', name === 'NotSupportedError');
+  bindErrorButtons();
+  setOverlay('overlayError');
+}
+
+function showModelError(err) {
+  S.state = 'error';
+  errorMsg.innerHTML = '얼굴 인식 모델을 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 시도해 주세요.<br><small>' + escapeHtml(String((err && err.message) || err)) + '</small><br><b>터치로 먹기</b>는 모델 없이도 돼요!';
+  errorRetryBtn.classList.remove('hidden');
+  bindErrorButtons();
+  setOverlay('overlayError');
+}
+
+// ---------- 준비/카운트다운 버튼 ----------
+btnReady.addEventListener('click', () => {
+  ensureAudio();
+  sfx.tap();
+  setOverlay(null);
+  beginCountdown();
+});
+
+// ---------- 화면 절전 방지 ----------
+let wakeLock = null;
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
+      wakeLock = await navigator.wakeLock.request('screen');
+    }
+  } catch (e) {}
+}
+
+// ---------- 메인 루프 ----------
+let lastT = performance.now();
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+
+  if (S.cameraMode && (S.state === 'ready' || S.state === 'countdown' || S.state === 'playing')) {
+    detectFace(now);
+  }
+  if (S.state === 'playing') updateTimer(now);
+
+  // HUD 라이브 업데이트
+  if (S.cameraMode) {
+    if (S.state === 'ready' || S.state === 'countdown' || S.state === 'playing') {
+      updateGaugeDom(S.smoothed);
+    }
+    if (S.state === 'ready') {
+      readyFace.textContent = S.facePresent
+        ? '얼굴이 잘 보여요! 시작을 눌러주세요 🍇'
+        : '얼굴을 화면 가운데에 맞춰 주세요 👀';
+    }
+    if (S.state === 'playing') {
+      const faceRecent = now - S.faceSeenAt < 1200;
+      if (!faceRecent) {
+        if (hintEl.textContent !== '얼굴이 화면에 보이게 해주세요 👀') {
+          hintEl.textContent = '얼굴이 화면에 보이게 해주세요 👀';
+          hintEl.classList.add('warn');
+        }
+      } else if (hintEl.classList.contains('warn') || hintEl.textContent !== '입을 크게 벌려 포도를 먹어보세요!') {
+        hintEl.textContent = '입을 크게 벌려 포도를 먹어보세요!';
+        hintEl.classList.remove('warn');
+      }
+    }
+  } else {
+    if (S.state === 'playing' || S.state === 'countdown' || S.state === 'ready') {
+      updateGaugeDom(S.touchPulse);
+    }
+  }
+
+  updateFx(now, dt);
+  drawFx(now);
+}
+requestAnimationFrame(tick);
+
+// ---------- 탭 전환 대응 (챌린지 타이머 공정성) ----------
+let pausedAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (S.state === 'playing' && !S.locked) pausedAt = performance.now();
+  } else if (pausedAt) {
+    S.startTime += performance.now() - pausedAt;
+    if (S.lastEat) S.lastEat += performance.now() - pausedAt;
+    pausedAt = 0;
+    lastT = performance.now();
+    lastVideoTime = -1;
+    if (S.cameraMode && S.state === 'ready') requestWakeLock();
+  }
+});
+
+// ---------- 초기화 ----------
+syncSoundBtn();
+selectMode('challenge');
+updateModeLabel();
+gaugeThr.style.left = (S.thr * 100).toFixed(1) + '%';
+setOverlay(null);
+showScreen('start');
+</script>
+</body>
+</html>
